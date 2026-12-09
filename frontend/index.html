@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Metro Indoor Navigation — GIS 3D</title>
+</head>
+<body>
+<div id="app">
+  <aside id="route-panel">
+    <header>
+      <div id="route-panel-header">
+        <span class="overline">GIS 3D · Navigation-first</span>
+        <button type="button" id="toggle-route-panel" aria-controls="route-panel" aria-expanded="true" aria-label="Ẩn bảng tìm đường" title="Ẩn bảng tìm đường"></button>
+      </div>
+      <h1>Metro Indoor Navigation</h1>
+      <p>Đồ án dẫn đường trong nhà ga — mô hình LOD4 giản lược</p>
+    </header>
+    <div class="notice"><b>OPERA_HOUSE</b> hiển thị mô hình các tầng G, B1, B2 và B4. Tuyến đi bộ dựa trên dữ liệu mô hình. <b>DEMO_NAV</b> dùng dữ liệu giả lập.</div>
+    <label for="station">Nhà ga</label>
+    <select id="station"><option value="OPERA_HOUSE">Ga Nhà hát Thành phố</option><option value="DEMO_NAV">DEMO_NAV (giả lập)</option></select>
+    <fieldset id="level-filter" disabled>
+      <legend>Hiển thị tầng</legend>
+      <label class="level-option level-option-all"><input type="checkbox" id="all-levels" /> Tất cả các tầng</label>
+      <div id="level-options"></div>
+    </fieldset>
+    <label for="start">Vị trí xuất phát</label>
+    <select id="start"></select>
+    <label for="destination-level" id="destination-level-label" hidden>Tầng đến</label>
+    <select id="destination-level" hidden></select>
+    <label for="poi">Bạn muốn đến đâu?</label>
+    <select id="poi"></select>
+    <label for="profile">Chế độ di chuyển</label>
+    <select id="profile">
+      <option value="DEFAULT">Không giới hạn</option>
+      <option value="ELEVATOR_ONLY">Chỉ dùng thang máy khi đổi tầng</option>
+      <option value="STAIRS_ONLY">Chỉ dùng thang bộ khi đổi tầng</option>
+      <option value="WALK_ONLY">Chỉ đi bộ trong cùng tầng</option>
+      <option value="STEP_FREE">Tránh bậc cấp</option>
+    </select>
+    <label class="inline"><input type="checkbox" id="ticket" /> Có vé hợp lệ (cho vùng kiểm soát)</label>
+    <button id="route" disabled>Tìm đường đến điểm gần nhất</button>
+    <button class="ghost" id="reset">Xóa đường đi</button>
+    <div id="result" role="status">Chọn vị trí xuất phát và loại điểm đến.</div>
+    <footer>Nguồn dữ liệu: thư mục data · PostgreSQL / PostGIS · Three.js</footer>
+  </aside>
+  <main>
+    <button class="ghost" type="button" id="reload-scene">Đặt lại 3D</button>
+    <div id="canvas"></div>
+    <div id="legend"><span class="swatch blue"></span> Chưa qua cổng vé · <span class="swatch paid"></span> Đã qua cổng vé · <span class="swatch restroom"></span> WC · <span class="swatch support"></span> Khu hỗ trợ · <span class="swatch fare-gate"></span> Cổng soát vé · <span class="swatch ticket-machine"></span> Máy bán vé · <span class="swatch railing"></span> Lan can · <span class="swatch stairs"></span> Cầu thang bộ · <span class="swatch escalator"></span> Thang cuốn · <span class="swatch elevator"></span> Thang máy · <span class="swatch orange"></span> Tuyến điều hướng<span id="facility-legend"></span></div>
+  </main>
+</div>
+<script type="module" src="/src/main.js?stair-surfaces=1"></script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+{
+  "b1_elevators.geojson": {
+    "698e3104-75ae-5b0c-bd94-0e1af1a37c2d": {
+      "color": "#E0E2E3",
+      "opacity": 1.0,
+      "blocks_walkable": true
+    },
+    "569045e4-de4c-5125-bf1e-b0ad2f1c042d": {
+      "color": "#E0E2E3",
+      "opacity": 1.0,
+      "blocks_walkable": true
+    },
+    "a0fbc40c-b947-5312-b2f5-059a4ad2a29f": {
+      "color": "#E0E2E3",
+      "opacity": 1.0,
+      "blocks_walkable": true
+    },
+    "d93f4602-7b16-5e87-a561-c4ea52ffd0f4": {
+      "color": "#E0E2E3",
+      "opacity": 1.0,
+      "blocks_walkable": true
+    },
+    "ce139a58-dedd-50b6-894c-0548497ac92f": {
+      "color": "#E0E2E3",
+      "opacity": 1.0,
+      "blocks_walkable": true
+    },
+    "5a2c4fc4-a731-5bb8-8ae4-26b03b769d0d": {
+      "color": "#E0E2E3",
+      "opacity": 1.0,
+      "blocks_walkable": false
+    },
+    "1c5a5503-b77a-5274-b3f0-2defe69399d4": {
+      "color": "#9BA9B3",
+      "opacity": 1.0,
+      "blocks_walkable": false
+    },
+    "1f7e6ebc-de80-56a8-b8d5-78ed5078306a": {
+      "color": "#9BA9B3",
+      "opacity": 1.0,
+      "blocks_walkable": false
+    },
+    "0d082f6e-89f8-5a1d-8dad-44cf2f3fa1ce": {
+      "color": "#80BCC9",
+      "opacity": 0.25,
+      "blocks_walkable": false
+    },
+    "15c022a9-6271-538f-aa33-31a74069757f": {
+      "color": "#80BCC9",
+      "opacity": 0.25,
+      "blocks_walkable": false
+    },
+    "30487704-15a3-52df-9c0f-6bd3edf75f5d": {
+      "color": "#80BCC9",
+      "opacity": 0.25,
+      "blocks_walkable": false
+    },
+    "1a171835-3081-5707-b65c-9401452df1e0": {
+      "color": "#80BCC9",
+      "opacity": 0.25,
+      "blocks_walkable": false
+    },
+    "d81643b7-7bf9-5d8c-a865-2ffac853cbb3": {
+      "color": "#E0E2E3",
+      "opacity": 1.0,
+      "blocks_walkable": true
+    },
+    "e801bff1-b285-5511-95f9-d53be013958c": {
+      "color": "#E0E2E3",
+      "opacity": 1.0,
+      "blocks_walkable": true
+    },
+    "72b144ba-76c6-5ee6-9134-47e6147af4c6": {
+      "color": "#E0E2E3",
+      "opacity": 1.0,
+      "blocks_walkable": true
+    },
+    "4b7d2cd2-c4b5-576f-bd5b-b858d25128ae": {
+      "color": "#E0E2E3",
+      "opacity": 1.0,
+      "blocks_walkable": true
+    },
+    "a7d74059-81f6-5959-8aa6-cc86b08b6196": {
+      "color": "#E0E2E3",
+      "opacity": 1.0,
+      "blocks_walkable": true
+    },
+    "4ebeae03-7f77-5e17-bd3d-0a6162f0b8d5": {
+      "color": "#E0E2E3",
+      "opacity": 1.0,
+      "blocks_walkable": false
+    },
+    "ce0167e1-ae86-529e-8b7b-9c5a3c725570": {
+      "color": "#9BA9B3",
+      "opacity": 1.0,
+      "blocks_walkable": false
+    },
+    "a6bfcf29-d5eb-5865-bf3c-e3d693583ac7": {
+      "color": "#9BA9B3",
+      "opacity": 1.0,
+      "blocks_walkable": false
+    },
+    "7bc3b461-d3df-5a4f-899e-819711967db4": {
+      "color": "#E0E2E3",
+      "opacity": 1.0,
+      "blocks_walkable": false
+    }
+  },
+  "ground_elevator_walls.geojson": {
+    "1fe0d528-2545-5862-8c59-684907573a9a": {
+      "color": "#C6B6A1",
+      "opacity": 1.0,
+      "blocks_walkable": true
+    },
+    "0f101c58-12d6-56a4-a0ac-b7b56576a4dd": {
+      "color": "#C6B6A1",
+      "opacity": 1.0,
+      "blocks_walkable": true
+    },
+    "e0f10be1-1741-51ff-b940-9679050e0bb1": {
+      "color": "#C6B6A1",
+      "opacity": 1.0,
+      "blocks_walkable": true
+    },
+    "56abc135-3bc6-55a9-84fc-e8a1c54e66ed": {
+      "color": "#C6B6A1",
+      "opacity": 1.0,
+      "blocks_walkable": true
+    },
+    "2c983527-f13a-5a4e-8fbf-91b74b30592f": {
+      "color": "#C6B6A1",
+      "opacity": 1.0,
+      "blocks_walkable": true
+    },
+    "ef547e40-4379-51e8-98e5-daa95065efdb": {
+      "color": "#C6B6A1",
+      "opacity": 1.0,
+      "blocks_walkable": false
+    },
+    "6b1ce84a-65a0-55b5-8534-39b79a7fb18c": {
+      "color": "#9BA9B3",
+      "opacity": 1.0,
+      "blocks_walkable": false
+    },
+    "055cc4e6-5555-51b9-a283-40e623c0fd33": {
+      "color": "#9BA9B3",
+      "opacity": 1.0,
+      "blocks_walkable": false
+    },
+    "e6cc4b73-8073-56d6-8b54-a125feb670af": {
+      "color": "#C6B6A1",
+      "opacity": 1.0,
+      "blocks_walkable": false
+    }
+  },
+  "b4_elevator_walls.geojson": {
+    "b0adc9fe-76d3-5eac-95eb-23df6f92a90f": {
+      "color": "#E0E2E3",
+      "opacity": 1.0,
+      "blocks_walkable": true
+    },
+    "01f51b16-e6c3-5b45-8b77-721b408688f3": {
+      "color": "#E0E2E3",
+      "opacity": 1.0,
+      "blocks_walkable": true
+    },
+    "38152bec-a0a0-5b75-af41-8dc6671a7ce0": {
+      "color": "#E0E2E3",
+      "opacity": 1.0,
+      "blocks_walkable": true
+    },
+    "efe14dc4-dced-52fc-80c2-2c67e7e5d15f": {
+      "color": "#E0E2E3",
+      "opacity": 1.0,
+      "blocks_walkable": true
+    },
+    "4fe74608-6e10-5021-99fb-32b0df5c06c1": {
+      "color": "#E0E2E3",
+      "opacity": 1.0,
+      "blocks_walkable": true
+    },
+    "5ae49031-9310-5b5e-a30d-6ed4ee8d7810": {
+      "color": "#E0E2E3",
+      "opacity": 1.0,
+      "blocks_walkable": false
+    },
+    "da15d4c0-ce9e-572d-8328-844c5266fefe": {
+      "color": "#AEB8BF",
+      "opacity": 1.0,
+      "blocks_walkable": false
+    },
+    "c660ba93-21f6-524a-88df-78707cb0fc1b": {
+      "color": "#AEB8BF",
+      "opacity": 1.0,
+      "blocks_walkable": false
+    },
+    "ca9691a1-3711-5e67-b32f-034b415cee16": {
+      "color": "#AEB8BF",
+      "opacity": 1.0,
+      "blocks_walkable": false
+    },
+    "bd42273a-a0c3-5fa7-9b31-220355cfb5cd": {
+      "color": "#9BA9B3",
+      "opacity": 1.0,
+      "blocks_walkable": false
+    },
+    "f6c7aa5b-1ef0-51f9-9751-01d56bbd50a2": {
+      "color": "#9BA9B3",
+      "opacity": 1.0,
+      "blocks_walkable": false
+    },
+    "35d99a6d-fe63-584d-befb-c08ef3f8a4bc": {
+      "color": "#E0E2E3",
+      "opacity": 1.0,
+      "blocks_walkable": false
+    }
+  }
+}

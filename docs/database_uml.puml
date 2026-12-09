@@ -1,0 +1,158 @@
+@startuml
+hide circle
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+left to right direction
+
+package "Geometry / Spaces" {
+  class Station {
+    + id: UUID <<PK>>
+    --
+    code: TEXT <<UNIQUE>>
+    name: TEXT
+    local_origin: TEXT
+    z_reference: TEXT
+    xy_unit: TEXT = 'm'
+    graph_revision: INT
+  }
+  class Level {
+    + id: UUID <<PK>>
+    --
+    station_id: UUID <<FK>>
+    code: TEXT
+    sort_order: INT
+    floor_z_m: NUMERIC <<nullable>>
+    verification_status: TEXT
+    source_id: UUID <<FK,nullable>>
+  }
+  class Space {
+    + id: UUID <<PK>>
+    --
+    level_id: UUID <<FK>>
+    code: TEXT
+    type: TEXT
+    fare_zone: TEXT
+    walkable_geom: Polygon
+    operational_status: TEXT
+    source_id: UUID <<FK,nullable>>
+  }
+  class Obstacle {
+    + id: UUID <<PK>>
+    --
+    level_id: UUID <<FK>>
+    type: TEXT
+    footprint_geom: Polygon
+    base_z_m: NUMERIC
+    height_m: NUMERIC
+    source_id: UUID <<FK,nullable>>
+  }
+  class VerticalConnector {
+    + id: UUID <<PK>>
+    --
+    station_id: UUID <<FK>>
+    code: TEXT
+    type: TEXT
+    width_m: NUMERIC <<nullable>>
+    operational_status: TEXT
+    source_id: UUID <<FK,nullable>>
+  }
+}
+package "Core Navigation" {
+  class NavNode {
+    + id: UUID <<PK>>
+    --
+    space_id: UUID <<FK>>
+    node_type: TEXT
+    geom: PointZ
+  }
+  class NavEdge {
+    + id: UUID <<PK>>
+    --
+    from_node_id: UUID <<FK>>
+    to_node_id: UUID <<FK>>
+    connector_id: UUID <<FK,nullable>>
+    geom: LineStringZ
+    edge_type: TEXT
+    required_permission: TEXT
+    operational_status: TEXT
+    source_id: UUID <<FK,nullable>>
+  }
+  class RoutingProfile {
+    + id: UUID <<PK>>
+    --
+    code: TEXT <<UNIQUE>>
+    name: TEXT
+  }
+  class EdgeProfile {
+    + edge_id: UUID <<PK,FK>>
+    + profile_id: UUID <<PK,FK>>
+    --
+    allowed: BOOLEAN
+    cost_seconds: NUMERIC
+    cost_estimated: BOOLEAN
+  }
+  class EdgeClosure {
+    + id: UUID <<PK>>
+    --
+    edge_id: UUID <<FK>>
+    starts_at: TIMESTAMPTZ
+    ends_at: TIMESTAMPTZ <<nullable>>
+    reason: TEXT
+  }
+}
+package "POI and evidence" {
+  class POICategory {
+    + id: UUID <<PK>>
+    --
+    code: TEXT <<UNIQUE>>
+    name: TEXT
+  }
+  class POI {
+    + id: UUID <<PK>>
+    --
+    space_id: UUID <<FK>>
+    category_id: UUID <<FK>>
+    name: TEXT
+    geom: PointZ
+    operational_status: TEXT
+    source_id: UUID <<FK,nullable>>
+  }
+  class POIAccessNode {
+    + poi_id: UUID <<PK,FK>>
+    + node_id: UUID <<PK,FK>>
+    --
+    is_primary: BOOLEAN
+    approach_label: TEXT
+  }
+  class DataSource {
+    + id: UUID <<PK>>
+    --
+    title: TEXT
+    source_type: TEXT
+    issued_on: DATE <<nullable>>
+    evidence_quality: TEXT
+    file_reference: TEXT
+  }
+}
+Station "1" -- "0..*" Level
+Station "1" -- "0..*" VerticalConnector
+Level "1" -- "0..*" Space
+Level "1" -- "0..*" Obstacle
+Space "1" -- "0..*" NavNode
+NavNode "1" <-- "0..*" NavEdge : from
+NavNode "1" <-- "0..*" NavEdge : to
+VerticalConnector "0..1" -- "0..*" NavEdge
+NavEdge "1" -- "0..*" EdgeProfile
+RoutingProfile "1" -- "0..*" EdgeProfile
+NavEdge "1" -- "0..*" EdgeClosure
+Space "1" -- "0..*" POI
+POICategory "1" -- "0..*" POI
+POI "1" -- "0..*" POIAccessNode
+NavNode "1" -- "0..*" POIAccessNode
+DataSource "0..1" -- "0..*" Level
+DataSource "0..1" -- "0..*" Space
+DataSource "0..1" -- "0..*" Obstacle
+DataSource "0..1" -- "0..*" VerticalConnector
+DataSource "0..1" -- "0..*" NavEdge
+DataSource "0..1" -- "0..*" POI
+@enduml

@@ -1,0 +1,93 @@
+classDiagram
+    direction LR
+
+    class Level {
+      +UUID id PK
+      +UUID station_id FK
+      +string code
+      +decimal floor_z_m nullable
+      +string verification_status
+    }
+    class Space {
+      +UUID id PK
+      +UUID level_id FK
+      +string code
+      +string type
+      +string fare_zone
+      +Polygon walkable_geom
+      +string operational_status
+    }
+    class NavNode {
+      +UUID id PK
+      +UUID space_id FK
+      +string node_type
+      +PointZ geom
+    }
+    class NavEdge {
+      +UUID id PK
+      +UUID from_node_id FK
+      +UUID to_node_id FK
+      +UUID connector_id FK nullable
+      +LineStringZ geom
+      +string edge_type
+      +string required_permission
+      +string operational_status
+    }
+    class VerticalConnector {
+      +UUID id PK
+      +UUID station_id FK
+      +string type
+      +string code
+      +string operational_status
+    }
+    class RoutingProfile {
+      +UUID id PK
+      +string code UNIQUE
+      +string name
+    }
+    class EdgeProfile {
+      +UUID edge_id PK_FK
+      +UUID profile_id PK_FK
+      +boolean allowed
+      +decimal cost_seconds
+      +boolean cost_estimated
+    }
+    class EdgeClosure {
+      +UUID id PK
+      +UUID edge_id FK
+      +datetime starts_at
+      +datetime ends_at nullable
+      +string reason
+    }
+    class POICategory {
+      +UUID id PK
+      +string code UNIQUE
+      +string name
+    }
+    class POI {
+      +UUID id PK
+      +UUID space_id FK
+      +UUID category_id FK
+      +string name
+      +PointZ geom
+      +string operational_status
+    }
+    class POIAccessNode {
+      +UUID poi_id PK_FK
+      +UUID node_id PK_FK
+      +boolean is_primary
+      +string approach_label
+    }
+
+    Level "1" --> "0..*" Space : contains
+    Space "1" --> "0..*" NavNode : hosts
+    NavNode "1" <-- "0..*" NavEdge : from_node
+    NavNode "1" <-- "0..*" NavEdge : to_node
+    VerticalConnector "0..1" <-- "0..*" NavEdge : connector
+    NavEdge "1" --> "0..*" EdgeProfile : cost_per_profile
+    RoutingProfile "1" --> "0..*" EdgeProfile : defines
+    NavEdge "1" --> "0..*" EdgeClosure : closures
+    Space "1" --> "0..*" POI : contains
+    POICategory "1" --> "0..*" POI : classifies
+    POI "1" --> "0..*" POIAccessNode : accessible_at
+    NavNode "1" --> "0..*" POIAccessNode : serves

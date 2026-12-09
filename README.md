@@ -1,0 +1,38 @@
+# Ga Nhà hát Thành phố — GIS 3D và dẫn đường trong ga
+
+Dự án dựng mô hình 3D các tầng G, B1, B2 và B4 bằng Three.js. API FastAPI định tuyến trên mạng lưới 3D bằng NetworkX, với dữ liệu lưu trong PostgreSQL/PostGIS.
+
+`OPERA_HOUSE` hiển thị mô hình và tuyến đi bộ sơ bộ đang chờ kiểm chứng thực địa. `DEMO_NAV` dùng dữ liệu giả lập để thử các chế độ di chuyển và điều kiện qua cổng soát vé.
+
+## Chạy bằng Docker Compose
+
+Tạo `.env` từ `.env.example` và đặt mật khẩu `POSTGRES_PASSWORD` trước khi chạy.
+
+```powershell
+docker compose up -d --build
+docker compose exec -T db sh /usr/local/bin/metro-load-data station
+```
+
+Mở [giao diện 3D](http://localhost:5173) và chọn `OPERA_HOUSE`. Xem tài liệu và thử API trong [Swagger](http://localhost:8000/docs).
+
+Để thử bộ dữ liệu giả lập, chạy lệnh sau rồi tải lại giao diện và chọn `DEMO_NAV`.
+
+```powershell
+docker compose exec -T db sh /usr/local/bin/metro-load-data demo
+```
+
+## Cập nhật dữ liệu
+
+Chỉnh GeoJSON trong [data/](data/), chạy `python tools/export_b1_sql.py` rồi nạp lại `station` bằng lệnh ở trên. Để tạo lại tuyến xem trước từ API đang chạy, cài NetworkX 3 và Shapely 2 rồi chạy `python tools/build_station_routes.py`.
+
+- [Quy trình số hóa B1](docs/B1_DIGITIZATION_README.md)
+- [Sơ đồ cơ sở dữ liệu](docs/implemented_schema.mmd)
+- [Truy vấn kiểm tra dữ liệu](sql/04_quality_checks.sql)
+
+## Kiểm thử
+
+```powershell
+cd backend
+python -m pip install -r requirements-dev.txt
+python -m pytest -q tests
+```

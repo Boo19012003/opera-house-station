@@ -1,0 +1,50 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_DB: metro
+      POSTGRES_USER: metro
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-metro_local_dev_only}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./sql/01_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./sql/init_data.sh:/docker-entrypoint-initdb.d/02_load_data.sh:ro
+      - ./sql/load_data.sh:/usr/local/bin/metro-load-data:ro
+      - ./data:/metro-data:ro
+    ports:
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U metro -d metro"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      METRO_COMPOSE: "1"
+      PGPORT: "5432"
+      PGDATABASE: metro
+      PGUSER: metro
+      PGPASSWORD: ${POSTGRES_PASSWORD:-metro_local_dev_only}
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+  frontend:
+    image: node:22-alpine
+    working_dir: /web
+    environment:
+      CHOKIDAR_USEPOLLING: "true"
+    volumes:
+      - ./frontend:/web
+      - ./data/viewer:/data/viewer:ro
+    ports:
+      - "127.0.0.1:5173:5173"
+    command: sh -c "npm install && npm run dev -- --mode docker"
+    depends_on:
+      - api
+volumes:
+  pg_data:

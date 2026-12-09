@@ -1,0 +1,5 @@
+# Only needed to regenerate B1 polygons from Screenshot (435).webp.
+numpy>=1.26,<3
+opencv-python-headless>=4.8,<5
+Pillow>=10,<13
+shapely>=2,<3

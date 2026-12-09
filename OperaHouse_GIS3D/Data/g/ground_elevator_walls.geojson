@@ -1,0 +1,506 @@
+{
+  "type": "FeatureCollection",
+  "name": "ground_elevator_walls",
+  "coordinate_system": "OperaHouse_Local; Cartesian metres; assign local CRS manually, do not reproject from WGS84",
+  "notes": "New ground-level elevator for entrance 4 only. No duplicate inter-floor shaft: remains in b1_elevator_walls.geojson. Keep connector data for routing. Local Cartesian metres; ground cap height is included in total 2.8 m.",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "part_id": "B1_ELEV_B1_GF_GROUND_NEW_SIDE_L",
+        "object_id": "B1_ELEV_B1_GF_GROUND_NEW_SIDE_L",
+        "group_id": "B1_ELEV_B1_GF",
+        "parent_connector_id": "B1_ELEV_B1_GF",
+        "floor_id": "GROUND",
+        "object_type": "elevator_shaft_wall",
+        "render_mode": "extrude",
+        "z_bottom": 0,
+        "z_top": 2.65,
+        "height_m": 2.65,
+        "color": "#C6B6A1",
+        "opacity": 1,
+        "walkable": 0,
+        "obstacle": 1,
+        "blocks_walkable": true,
+        "network_enabled": false,
+        "render_auto_enclosure": false,
+        "source": "New geometry from b1_elevators footprint, ground door edge and original ground wall heights; roof and door leaf thickness are modelling assumptions.",
+        "confidence": "approximate",
+        "placement_status": "derived_from_input",
+        "notes": "",
+        "thickness_m": 0.2,
+        "wall_thickness_m": 0.2
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              183.48330970774768,
+              37.573636084950984
+            ],
+            [
+              183.5084889851301,
+              37.375227405729284
+            ],
+            [
+              179.83792841952868,
+              36.90941077415443
+            ],
+            [
+              179.81274914214626,
+              37.10781945337613
+            ],
+            [
+              183.48330970774768,
+              37.573636084950984
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "part_id": "B1_ELEV_B1_GF_GROUND_NEW_SIDE_R",
+        "object_id": "B1_ELEV_B1_GF_GROUND_NEW_SIDE_R",
+        "group_id": "B1_ELEV_B1_GF",
+        "parent_connector_id": "B1_ELEV_B1_GF",
+        "floor_id": "GROUND",
+        "object_type": "elevator_shaft_wall",
+        "render_mode": "extrude",
+        "z_bottom": 0,
+        "z_top": 2.65,
+        "height_m": 2.65,
+        "color": "#C6B6A1",
+        "opacity": 1,
+        "walkable": 0,
+        "obstacle": 1,
+        "blocks_walkable": true,
+        "network_enabled": false,
+        "render_auto_enclosure": false,
+        "source": "New geometry from b1_elevators footprint, ground door edge and original ground wall heights; roof and door leaf thickness are modelling assumptions.",
+        "confidence": "approximate",
+        "placement_status": "derived_from_input",
+        "notes": "",
+        "thickness_m": 0.2,
+        "wall_thickness_m": 0.2
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              183.92344347639246,
+              34.10545237215569
+            ],
+            [
+              183.94862275377488,
+              33.90704369293399
+            ],
+            [
+              180.27806218817346,
+              33.441227061359136
+            ],
+            [
+              180.25288291079104,
+              33.639635740580836
+            ],
+            [
+              183.92344347639246,
+              34.10545237215569
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "part_id": "B1_ELEV_B1_GF_GROUND_NEW_BACK",
+        "object_id": "B1_ELEV_B1_GF_GROUND_NEW_BACK",
+        "group_id": "B1_ELEV_B1_GF",
+        "parent_connector_id": "B1_ELEV_B1_GF",
+        "floor_id": "GROUND",
+        "object_type": "elevator_shaft_wall",
+        "render_mode": "extrude",
+        "z_bottom": 0,
+        "z_top": 2.65,
+        "height_m": 2.65,
+        "color": "#C6B6A1",
+        "opacity": 1,
+        "walkable": 0,
+        "obstacle": 1,
+        "blocks_walkable": true,
+        "network_enabled": false,
+        "render_auto_enclosure": false,
+        "source": "New geometry from b1_elevators footprint, ground door edge and original ground wall heights; roof and door leaf thickness are modelling assumptions.",
+        "confidence": "approximate",
+        "placement_status": "derived_from_input",
+        "notes": "",
+        "thickness_m": 0.2,
+        "wall_thickness_m": 0.2
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              180.03633709875038,
+              36.93459005153686
+            ],
+            [
+              180.45129159001274,
+              33.664815017963264
+            ],
+            [
+              180.25288291079104,
+              33.639635740580836
+            ],
+            [
+              179.83792841952868,
+              36.90941077415443
+            ],
+            [
+              180.03633709875038,
+              36.93459005153686
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "part_id": "B1_ELEV_B1_GF_GROUND_NEW_FRONT_L",
+        "object_id": "B1_ELEV_B1_GF_GROUND_NEW_FRONT_L",
+        "group_id": "B1_ELEV_B1_GF",
+        "parent_connector_id": "B1_ELEV_B1_GF",
+        "floor_id": "GROUND",
+        "object_type": "elevator_shaft_wall",
+        "render_mode": "extrude",
+        "z_bottom": 0,
+        "z_top": 2.65,
+        "height_m": 2.65,
+        "color": "#C6B6A1",
+        "opacity": 1,
+        "walkable": 0,
+        "obstacle": 1,
+        "blocks_walkable": true,
+        "network_enabled": false,
+        "render_auto_enclosure": false,
+        "source": "New geometry from b1_elevators footprint, ground door edge and original ground wall heights; roof and door leaf thickness are modelling assumptions.",
+        "confidence": "approximate",
+        "placement_status": "derived_from_input",
+        "notes": "",
+        "thickness_m": 0.2,
+        "wall_thickness_m": 0.2
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              183.5084889851301,
+              37.375227405729284
+            ],
+            [
+              183.640428398614,
+              36.33556592660758
+            ],
+            [
+              183.4420197193923,
+              36.31038664922515
+            ],
+            [
+              183.3100803059084,
+              37.350048128346856
+            ],
+            [
+              183.5084889851301,
+              37.375227405729284
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "part_id": "B1_ELEV_B1_GF_GROUND_NEW_FRONT_R",
+        "object_id": "B1_ELEV_B1_GF_GROUND_NEW_FRONT_R",
+        "group_id": "B1_ELEV_B1_GF",
+        "parent_connector_id": "B1_ELEV_B1_GF",
+        "floor_id": "GROUND",
+        "object_type": "elevator_shaft_wall",
+        "render_mode": "extrude",
+        "z_bottom": 0,
+        "z_top": 2.65,
+        "height_m": 2.65,
+        "color": "#C6B6A1",
+        "opacity": 1,
+        "walkable": 0,
+        "obstacle": 1,
+        "blocks_walkable": true,
+        "network_enabled": false,
+        "render_auto_enclosure": false,
+        "source": "New geometry from b1_elevators footprint, ground door edge and original ground wall heights; roof and door leaf thickness are modelling assumptions.",
+        "confidence": "approximate",
+        "placement_status": "derived_from_input",
+        "notes": "",
+        "thickness_m": 0.2,
+        "wall_thickness_m": 0.2
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              183.79150406290856,
+              35.14511385127739
+            ],
+            [
+              183.92344347639246,
+              34.10545237215569
+            ],
+            [
+              183.72503479717076,
+              34.08027309477326
+            ],
+            [
+              183.59309538368686,
+              35.11993457389496
+            ],
+            [
+              183.79150406290856,
+              35.14511385127739
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "part_id": "B1_ELEV_B1_GF_GROUND_NEW_LINTEL",
+        "object_id": "B1_ELEV_B1_GF_GROUND_NEW_LINTEL",
+        "group_id": "B1_ELEV_B1_GF",
+        "parent_connector_id": "B1_ELEV_B1_GF",
+        "floor_id": "GROUND",
+        "object_type": "elevator_shaft_wall",
+        "render_mode": "extrude",
+        "z_bottom": 2.1,
+        "z_top": 2.65,
+        "height_m": 0.55,
+        "color": "#C6B6A1",
+        "opacity": 1,
+        "walkable": 0,
+        "obstacle": 0,
+        "blocks_walkable": false,
+        "network_enabled": false,
+        "render_auto_enclosure": false,
+        "source": "New geometry from b1_elevators footprint, ground door edge and original ground wall heights; roof and door leaf thickness are modelling assumptions.",
+        "confidence": "approximate",
+        "placement_status": "derived_from_input",
+        "notes": "Above door opening; not a floor-level obstacle.",
+        "thickness_m": 0.2,
+        "wall_thickness_m": 0.2
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              183.640428398614,
+              36.33556592660758
+            ],
+            [
+              183.79150406290856,
+              35.14511385127739
+            ],
+            [
+              183.59309538368686,
+              35.11993457389496
+            ],
+            [
+              183.4420197193923,
+              36.31038664922515
+            ],
+            [
+              183.640428398614,
+              36.33556592660758
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "part_id": "B1_ELEV_B1_GF_GROUND_NEW_DOOR_L",
+        "object_id": "B1_ELEV_B1_GF_GROUND_NEW_DOOR_L",
+        "group_id": "B1_ELEV_B1_GF",
+        "parent_connector_id": "B1_ELEV_B1_GF",
+        "floor_id": "GROUND",
+        "object_type": "elevator_door",
+        "render_mode": "extrude",
+        "z_bottom": 0,
+        "z_top": 2.1,
+        "height_m": 2.1,
+        "color": "#9BA9B3",
+        "opacity": 1,
+        "walkable": 0,
+        "obstacle": 0,
+        "blocks_walkable": false,
+        "network_enabled": false,
+        "render_auto_enclosure": false,
+        "source": "New geometry from b1_elevators footprint, ground door edge and original ground wall heights; roof and door leaf thickness are modelling assumptions.",
+        "confidence": "approximate",
+        "placement_status": "derived_from_input",
+        "notes": "Closed visual leaf only; not a routing barrier.",
+        "thickness_m": 0.04,
+        "door_width_m": 1.2,
+        "door_height_m": 2.1,
+        "door_state": "closed_visual_only"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              183.56106492692533,
+              36.32549421565461
+            ],
+            [
+              183.63609917352494,
+              35.73423635157395
+            ],
+            [
+              183.5964174376806,
+              35.72920049609746
+            ],
+            [
+              183.521383191081,
+              36.32045836017812
+            ],
+            [
+              183.56106492692533,
+              36.32549421565461
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "part_id": "B1_ELEV_B1_GF_GROUND_NEW_DOOR_R",
+        "object_id": "B1_ELEV_B1_GF_GROUND_NEW_DOOR_R",
+        "group_id": "B1_ELEV_B1_GF",
+        "parent_connector_id": "B1_ELEV_B1_GF",
+        "floor_id": "GROUND",
+        "object_type": "elevator_door",
+        "render_mode": "extrude",
+        "z_bottom": 0,
+        "z_top": 2.1,
+        "height_m": 2.1,
+        "color": "#9BA9B3",
+        "opacity": 1,
+        "walkable": 0,
+        "obstacle": 0,
+        "blocks_walkable": false,
+        "network_enabled": false,
+        "render_auto_enclosure": false,
+        "source": "New geometry from b1_elevators footprint, ground door edge and original ground wall heights; roof and door leaf thickness are modelling assumptions.",
+        "confidence": "approximate",
+        "placement_status": "derived_from_input",
+        "notes": "Closed visual leaf only; not a routing barrier.",
+        "thickness_m": 0.04,
+        "door_width_m": 1.2,
+        "door_height_m": 2.1,
+        "door_state": "closed_visual_only"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              183.63710634462026,
+              35.72630000440508
+            ],
+            [
+              183.71214059121988,
+              35.135042140324416
+            ],
+            [
+              183.67245885537554,
+              35.13000628484793
+            ],
+            [
+              183.59742460877592,
+              35.7212641489286
+            ],
+            [
+              183.63710634462026,
+              35.72630000440508
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "part_id": "B1_ELEV_B1_GF_GROUND_NEW_ROOF",
+        "object_id": "B1_ELEV_B1_GF_GROUND_NEW_ROOF",
+        "group_id": "B1_ELEV_B1_GF",
+        "parent_connector_id": "B1_ELEV_B1_GF",
+        "floor_id": "GROUND",
+        "object_type": "elevator_roof",
+        "render_mode": "extrude",
+        "z_bottom": 2.65,
+        "z_top": 2.8,
+        "height_m": 0.15,
+        "color": "#C6B6A1",
+        "opacity": 1,
+        "walkable": 0,
+        "obstacle": 0,
+        "blocks_walkable": false,
+        "network_enabled": false,
+        "render_auto_enclosure": false,
+        "source": "New geometry from b1_elevators footprint, ground door edge and original ground wall heights; roof and door leaf thickness are modelling assumptions.",
+        "confidence": "approximate",
+        "placement_status": "derived_from_input",
+        "notes": "Full cap flush with the outer footprint; no overhang. Assumed 0.15 m thickness.",
+        "thickness_m": 0.15
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              183.48330970774768,
+              37.573636084950984
+            ],
+            [
+              183.94862275377488,
+              33.90704369293399
+            ],
+            [
+              180.27806218817346,
+              33.441227061359136
+            ],
+            [
+              179.81274914214626,
+              37.10781945337613
+            ],
+            [
+              183.48330970774768,
+              37.573636084950984
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

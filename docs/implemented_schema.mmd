@@ -1,0 +1,137 @@
+erDiagram
+  stations ||--o{ levels : contains
+  stations ||--o{ vertical_connectors : owns
+  data_sources ||--o{ levels : evidence
+  data_sources ||--o{ spaces : evidence
+  data_sources ||--o{ obstacles : evidence
+  data_sources ||--o{ vertical_connectors : evidence
+  data_sources ||--o{ nav_nodes : evidence
+  data_sources ||--o{ nav_edges : evidence
+  data_sources ||--o{ pois : evidence
+  levels ||--o{ spaces : has
+  levels ||--o{ obstacles : has
+  spaces ||--o{ nav_nodes : hosts
+  spaces ||--o{ pois : contains
+  nav_nodes ||--o{ nav_edges : from_node
+  nav_nodes ||--o{ nav_edges : to_node
+  vertical_connectors |o--o{ nav_edges : vertical_edges
+  nav_edges ||--o{ edge_profiles : has_costs
+  routing_profiles ||--o{ edge_profiles : policy
+  nav_edges ||--o{ edge_closures : downtime
+  poi_categories ||--o{ pois : type
+  pois ||--o{ poi_access_nodes : accessible_at
+  nav_nodes ||--o{ poi_access_nodes : destination
+
+  stations {
+    uuid id PK
+    text code UK
+    text name
+    text local_origin
+    text z_reference
+    text xy_unit
+    int graph_revision
+  }
+  data_sources {
+    uuid id PK
+    text title
+    text source_type
+    date issued_on
+    text evidence_quality
+    text file_reference UK
+  }
+  levels {
+    uuid id PK
+    uuid station_id FK
+    text code
+    int sort_order
+    float floor_z_m
+    text verification_status
+    uuid source_id FK
+  }
+  spaces {
+    uuid id PK
+    uuid level_id FK
+    text code
+    text space_type
+    text fare_zone
+    geometry walkable_geom
+    text operational_status
+    uuid source_id FK
+  }
+  obstacles {
+    uuid id PK
+    uuid level_id FK
+    text obstacle_type
+    geometry footprint_geom
+    float base_z_m
+    float height_m
+    uuid source_id FK
+  }
+  vertical_connectors {
+    uuid id PK
+    uuid station_id FK
+    text code
+    text connector_type
+    float width_m
+    text operational_status
+    uuid source_id FK
+  }
+  nav_nodes {
+    uuid id PK
+    uuid space_id FK
+    text code
+    text node_type
+    geometry geom_PointZ
+    uuid source_id FK
+  }
+  nav_edges {
+    uuid id PK
+    text code UK
+    uuid from_node_id FK
+    uuid to_node_id FK
+    uuid connector_id FK
+    geometry geom_LineStringZ
+    text edge_type
+    text required_permission
+    text operational_status
+    uuid source_id FK
+  }
+  routing_profiles {
+    uuid id PK
+    text code UK
+    text name
+  }
+  edge_profiles {
+    uuid edge_id PK,FK
+    uuid profile_id PK,FK
+    boolean allowed
+    float cost_seconds
+    boolean cost_estimated
+  }
+  edge_closures {
+    uuid id PK
+    uuid edge_id FK
+    timestamptz starts_at
+    timestamptz ends_at
+    text reason
+  }
+  poi_categories {
+    uuid id PK
+    text code UK
+    text name
+  }
+  pois {
+    uuid id PK
+    uuid space_id FK
+    uuid category_id FK
+    text name
+    geometry geom_PointZ
+    text operational_status
+    uuid source_id FK
+  }
+  poi_access_nodes {
+    uuid poi_id PK,FK
+    uuid node_id PK,FK
+    boolean is_primary
+    text approach_label
+  }

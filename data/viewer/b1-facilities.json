@@ -1,0 +1,27 @@
+{
+  "44a0dec6-e9fc-5070-a22b-96567f78ad44": {
+    "color": "#DB6750",
+    "kind": "vending_machine",
+    "name": "Máy bán nước"
+  },
+  "04730dfb-84bc-57e3-b35c-4cd2ef900737": {
+    "color": "#32669F",
+    "kind": "information_charging",
+    "name": "Thông tin và sạc pin"
+  },
+  "b57d6bc8-582b-556d-9e77-f9178fe00904": {
+    "color": "#29948A",
+    "kind": "reverse_vending",
+    "name": "Máy thu đổi chai, lon"
+  },
+  "14959607-d2a8-5213-b163-161532d91c6d": {
+    "color": "#DB6750",
+    "kind": "vending_machine",
+    "name": "Máy bán nước"
+  },
+  "2c63e487-a931-5782-bda7-5c80dc911011": {
+    "color": "#DB6750",
+    "kind": "vending_machine",
+    "name": "Máy bán nước"
+  }
+}

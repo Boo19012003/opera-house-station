@@ -1,0 +1,694 @@
+{
+  "type": "FeatureCollection",
+  "name": "b4_elevator_walls",
+  "coordinate_system": "OperaHouse_Local; Cartesian metres; assign local CRS manually, do not reproject from WGS84",
+  "notes": "Provisional B4 EV1 geometry. Z from B1 connector; XY footprint and door orientation assumed from B2. No B4 floor plan available. Visual model only; keep existing B1-B2-B4 connector.",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 1,
+        "part_id": "B4_EV1_NEW_SIDE_L",
+        "object_id": "B4_EV1_NEW_SIDE_L",
+        "group_id": "B4_EV1",
+        "parent_connector_id": "B1_ELEV_B1_B4",
+        "connector_id": "EV1",
+        "floor_id": "B4",
+        "object_type": "elevator_shaft_wall",
+        "render_mode": "extrude",
+        "z_bottom": -27.8,
+        "z_top": -25.15,
+        "height_m": 2.65,
+        "color": "#E0E2E3",
+        "opacity": 1,
+        "walkable": 0,
+        "obstacle": 1,
+        "blocks_walkable": true,
+        "network_enabled": false,
+        "render_auto_enclosure": false,
+        "source": "B1 elevator connector z_to; B2 shaft reference footprint and rebuilt B2 visual dimensions; B4 door direction and enclosure dimensions assumed",
+        "confidence": "approximate",
+        "placement_status": "pending_b4_verification",
+        "notes": "Wall based on shared EV1 footprint.",
+        "thickness_m": 0.2,
+        "wall_thickness_m": 0.2
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              93.32454136642447,
+              -2.809976161445146
+            ],
+            [
+              93.32825449846577,
+              -5.778006373130392
+            ],
+            [
+              93.52800437651958,
+              -5.577950459929793
+            ],
+            [
+              93.5247916149368,
+              -3.009883034767054
+            ],
+            [
+              93.32454136642447,
+              -2.809976161445146
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 2,
+        "part_id": "B4_EV1_NEW_SIDE_R",
+        "object_id": "B4_EV1_NEW_SIDE_R",
+        "group_id": "B4_EV1",
+        "parent_connector_id": "B1_ELEV_B1_B4",
+        "connector_id": "EV1",
+        "floor_id": "B4",
+        "object_type": "elevator_shaft_wall",
+        "render_mode": "extrude",
+        "z_bottom": -27.8,
+        "z_top": -25.15,
+        "height_m": 2.65,
+        "color": "#E0E2E3",
+        "opacity": 1,
+        "walkable": 0,
+        "obstacle": 1,
+        "blocks_walkable": true,
+        "network_enabled": false,
+        "render_auto_enclosure": false,
+        "source": "B1 elevator connector z_to; B2 shaft reference footprint and rebuilt B2 visual dimensions; B4 door direction and enclosure dimensions assumed",
+        "confidence": "approximate",
+        "placement_status": "pending_b4_verification",
+        "notes": "Wall based on shared EV1 footprint.",
+        "thickness_m": 0.2,
+        "wall_thickness_m": 0.2
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              96.64500969436381,
+              -5.777078090120069
+            ],
+            [
+              96.65057939242575,
+              -2.8084290230945994
+            ],
+            [
+              96.45020363098968,
+              -3.0085222514309042
+            ],
+            [
+              96.44538447207536,
+              -5.577133952766193
+            ],
+            [
+              96.64500969436381,
+              -5.777078090120069
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 3,
+        "part_id": "B4_EV1_NEW_BACK",
+        "object_id": "B4_EV1_NEW_BACK",
+        "group_id": "B4_EV1",
+        "parent_connector_id": "B1_ELEV_B1_B4",
+        "connector_id": "EV1",
+        "floor_id": "B4",
+        "object_type": "elevator_shaft_wall",
+        "render_mode": "extrude",
+        "z_bottom": -27.8,
+        "z_top": -25.15,
+        "height_m": 2.65,
+        "color": "#E0E2E3",
+        "opacity": 1,
+        "walkable": 0,
+        "obstacle": 1,
+        "blocks_walkable": true,
+        "network_enabled": false,
+        "render_auto_enclosure": false,
+        "source": "B1 elevator connector z_to; B2 shaft reference footprint and rebuilt B2 visual dimensions; B4 door direction and enclosure dimensions assumed",
+        "confidence": "approximate",
+        "placement_status": "pending_b4_verification",
+        "notes": "Wall based on shared EV1 footprint.",
+        "thickness_m": 0.2,
+        "wall_thickness_m": 0.2
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              96.65057939242575,
+              -2.8084290230945994
+            ],
+            [
+              93.32454136642447,
+              -2.809976161445146
+            ],
+            [
+              93.5247916149368,
+              -3.009883034767054
+            ],
+            [
+              96.45020363098968,
+              -3.0085222514309042
+            ],
+            [
+              96.65057939242575,
+              -2.8084290230945994
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 4,
+        "part_id": "B4_EV1_NEW_FRONT_L",
+        "object_id": "B4_EV1_NEW_FRONT_L",
+        "group_id": "B4_EV1",
+        "parent_connector_id": "B1_ELEV_B1_B4",
+        "connector_id": "EV1",
+        "floor_id": "B4",
+        "object_type": "elevator_shaft_wall",
+        "render_mode": "extrude",
+        "z_bottom": -27.8,
+        "z_top": -25.15,
+        "height_m": 2.65,
+        "color": "#E0E2E3",
+        "opacity": 1,
+        "walkable": 0,
+        "obstacle": 1,
+        "blocks_walkable": true,
+        "network_enabled": false,
+        "render_auto_enclosure": false,
+        "source": "B1 elevator connector z_to; B2 shaft reference footprint and rebuilt B2 visual dimensions; B4 door direction and enclosure dimensions assumed",
+        "confidence": "approximate",
+        "placement_status": "pending_b4_verification",
+        "notes": "Wall beside door.",
+        "thickness_m": 0.2,
+        "wall_thickness_m": 0.2
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              93.32825449846577,
+              -5.778006373130392
+            ],
+            [
+              94.33663212187238,
+              -5.777724151573325
+            ],
+            [
+              94.33657614650375,
+              -5.577724159406429
+            ],
+            [
+              93.52800437651958,
+              -5.577950459929793
+            ],
+            [
+              93.32825449846577,
+              -5.778006373130392
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 5,
+        "part_id": "B4_EV1_NEW_FRONT_R",
+        "object_id": "B4_EV1_NEW_FRONT_R",
+        "group_id": "B4_EV1",
+        "parent_connector_id": "B1_ELEV_B1_B4",
+        "connector_id": "EV1",
+        "floor_id": "B4",
+        "object_type": "elevator_shaft_wall",
+        "render_mode": "extrude",
+        "z_bottom": -27.8,
+        "z_top": -25.15,
+        "height_m": 2.65,
+        "color": "#E0E2E3",
+        "opacity": 1,
+        "walkable": 0,
+        "obstacle": 1,
+        "blocks_walkable": true,
+        "network_enabled": false,
+        "render_auto_enclosure": false,
+        "source": "B1 elevator connector z_to; B2 shaft reference footprint and rebuilt B2 visual dimensions; B4 door direction and enclosure dimensions assumed",
+        "confidence": "approximate",
+        "placement_status": "pending_b4_verification",
+        "notes": "Wall beside door.",
+        "thickness_m": 0.2,
+        "wall_thickness_m": 0.2
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              96.44538447207536,
+              -5.577133952766193
+            ],
+            [
+              95.63657609558855,
+              -5.577360319510241
+            ],
+            [
+              95.63663207095719,
+              -5.777360311677136
+            ],
+            [
+              96.64500969436381,
+              -5.777078090120069
+            ],
+            [
+              96.44538447207536,
+              -5.577133952766193
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 6,
+        "part_id": "B4_EV1_NEW_LINTEL",
+        "object_id": "B4_EV1_NEW_LINTEL",
+        "group_id": "B4_EV1",
+        "parent_connector_id": "B1_ELEV_B1_B4",
+        "connector_id": "EV1",
+        "floor_id": "B4",
+        "object_type": "elevator_shaft_wall",
+        "render_mode": "extrude",
+        "z_bottom": -25.6,
+        "z_top": -25.15,
+        "height_m": 0.45,
+        "color": "#E0E2E3",
+        "opacity": 1,
+        "walkable": 0,
+        "obstacle": 0,
+        "blocks_walkable": false,
+        "network_enabled": false,
+        "render_auto_enclosure": false,
+        "source": "B1 elevator connector z_to; B2 shaft reference footprint and rebuilt B2 visual dimensions; B4 door direction and enclosure dimensions assumed",
+        "confidence": "approximate",
+        "placement_status": "pending_b4_verification",
+        "notes": "Wall above frame.",
+        "thickness_m": 0.2,
+        "wall_thickness_m": 0.2
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              94.33663212187238,
+              -5.777724151573325
+            ],
+            [
+              95.63663207095719,
+              -5.777360311677136
+            ],
+            [
+              95.63657609558855,
+              -5.577360319510241
+            ],
+            [
+              94.33657614650375,
+              -5.577724159406429
+            ],
+            [
+              94.33663212187238,
+              -5.777724151573325
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 7,
+        "part_id": "B4_EV1_NEW_FRAME_L",
+        "object_id": "B4_EV1_NEW_FRAME_L",
+        "group_id": "B4_EV1",
+        "parent_connector_id": "B1_ELEV_B1_B4",
+        "connector_id": "EV1",
+        "floor_id": "B4",
+        "object_type": "elevator_frame",
+        "render_mode": "extrude",
+        "z_bottom": -27.8,
+        "z_top": -25.6,
+        "height_m": 2.2,
+        "color": "#AEB8BF",
+        "opacity": 1,
+        "walkable": 0,
+        "obstacle": 0,
+        "blocks_walkable": false,
+        "network_enabled": false,
+        "render_auto_enclosure": false,
+        "source": "B1 elevator connector z_to; B2 shaft reference footprint and rebuilt B2 visual dimensions; B4 door direction and enclosure dimensions assumed",
+        "confidence": "approximate",
+        "placement_status": "pending_b4_verification",
+        "notes": "Visual frame.",
+        "thickness_m": 0.09,
+        "frame_width_m": 0.1
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              94.43662232226632,
+              -5.742696165259796
+            ],
+            [
+              94.43659713335042,
+              -5.6526961687846935
+            ],
+            [
+              94.33659713726698,
+              -5.652724156469016
+            ],
+            [
+              94.33662232618288,
+              -5.742724152944118
+            ],
+            [
+              94.43662232226632,
+              -5.742696165259796
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 8,
+        "part_id": "B4_EV1_NEW_FRAME_R",
+        "object_id": "B4_EV1_NEW_FRAME_R",
+        "group_id": "B4_EV1",
+        "parent_connector_id": "B1_ELEV_B1_B4",
+        "connector_id": "EV1",
+        "floor_id": "B4",
+        "object_type": "elevator_frame",
+        "render_mode": "extrude",
+        "z_bottom": -27.8,
+        "z_top": -25.6,
+        "height_m": 2.2,
+        "color": "#AEB8BF",
+        "opacity": 1,
+        "walkable": 0,
+        "obstacle": 0,
+        "blocks_walkable": false,
+        "network_enabled": false,
+        "render_auto_enclosure": false,
+        "source": "B1 elevator connector z_to; B2 shaft reference footprint and rebuilt B2 visual dimensions; B4 door direction and enclosure dimensions assumed",
+        "confidence": "approximate",
+        "placement_status": "pending_b4_verification",
+        "notes": "Visual frame.",
+        "thickness_m": 0.09,
+        "frame_width_m": 0.1
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              95.63662227526768,
+              -5.7423603130479295
+            ],
+            [
+              95.63659708635178,
+              -5.652360316572827
+            ],
+            [
+              95.53659709026834,
+              -5.652388304257149
+            ],
+            [
+              95.53662227918424,
+              -5.742388300732252
+            ],
+            [
+              95.63662227526768,
+              -5.7423603130479295
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 9,
+        "part_id": "B4_EV1_NEW_FRAME_HEADER",
+        "object_id": "B4_EV1_NEW_FRAME_HEADER",
+        "group_id": "B4_EV1",
+        "parent_connector_id": "B1_ELEV_B1_B4",
+        "connector_id": "EV1",
+        "floor_id": "B4",
+        "object_type": "elevator_frame",
+        "render_mode": "extrude",
+        "z_bottom": -25.7,
+        "z_top": -25.6,
+        "height_m": 0.1,
+        "color": "#AEB8BF",
+        "opacity": 1,
+        "walkable": 0,
+        "obstacle": 0,
+        "blocks_walkable": false,
+        "network_enabled": false,
+        "render_auto_enclosure": false,
+        "source": "B1 elevator connector z_to; B2 shaft reference footprint and rebuilt B2 visual dimensions; B4 door direction and enclosure dimensions assumed",
+        "confidence": "approximate",
+        "placement_status": "pending_b4_verification",
+        "notes": "Visual frame header.",
+        "thickness_m": 0.09
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              95.53662227918424,
+              -5.742388300732252
+            ],
+            [
+              95.53659709026834,
+              -5.652388304257149
+            ],
+            [
+              94.43659713335042,
+              -5.6526961687846935
+            ],
+            [
+              94.43662232226632,
+              -5.742696165259796
+            ],
+            [
+              95.53662227918424,
+              -5.742388300732252
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 10,
+        "part_id": "B4_EV1_NEW_DOOR_L",
+        "object_id": "B4_EV1_NEW_DOOR_L",
+        "group_id": "B4_EV1",
+        "parent_connector_id": "B1_ELEV_B1_B4",
+        "connector_id": "EV1",
+        "floor_id": "B4",
+        "object_type": "elevator_door",
+        "render_mode": "extrude",
+        "z_bottom": -27.8,
+        "z_top": -25.7,
+        "height_m": 2.1,
+        "color": "#9BA9B3",
+        "opacity": 1,
+        "walkable": 0,
+        "obstacle": 0,
+        "blocks_walkable": false,
+        "network_enabled": false,
+        "render_auto_enclosure": false,
+        "source": "B1 elevator connector z_to; B2 shaft reference footprint and rebuilt B2 visual dimensions; B4 door direction and enclosure dimensions assumed",
+        "confidence": "approximate",
+        "placement_status": "pending_b4_verification",
+        "notes": "Closed visual door only; routing remains separate.",
+        "thickness_m": 0.04,
+        "door_width_m": 1.1,
+        "door_height_m": 2.1,
+        "door_state": "closed_visual_only"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              94.98261530396086,
+              -5.717543353482535
+            ],
+            [
+              94.98260410888713,
+              -5.677543355049156
+            ],
+            [
+              94.4366041302715,
+              -5.677696167805555
+            ],
+            [
+              94.43661532534523,
+              -5.717696166238934
+            ],
+            [
+              94.98261530396086,
+              -5.717543353482535
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 11,
+        "part_id": "B4_EV1_NEW_DOOR_R",
+        "object_id": "B4_EV1_NEW_DOOR_R",
+        "group_id": "B4_EV1",
+        "parent_connector_id": "B1_ELEV_B1_B4",
+        "connector_id": "EV1",
+        "floor_id": "B4",
+        "object_type": "elevator_door",
+        "render_mode": "extrude",
+        "z_bottom": -27.8,
+        "z_top": -25.7,
+        "height_m": 2.1,
+        "color": "#9BA9B3",
+        "opacity": 1,
+        "walkable": 0,
+        "obstacle": 0,
+        "blocks_walkable": false,
+        "network_enabled": false,
+        "render_auto_enclosure": false,
+        "source": "B1 elevator connector z_to; B2 shaft reference footprint and rebuilt B2 visual dimensions; B4 door direction and enclosure dimensions assumed",
+        "confidence": "approximate",
+        "placement_status": "pending_b4_verification",
+        "notes": "Closed visual door only; routing remains separate.",
+        "thickness_m": 0.04,
+        "door_width_m": 1.1,
+        "door_height_m": 2.1,
+        "door_state": "closed_visual_only"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              95.53661528226316,
+              -5.71738830171139
+            ],
+            [
+              95.53660408718943,
+              -5.677388303278011
+            ],
+            [
+              94.9906041085738,
+              -5.67754111603441
+            ],
+            [
+              94.99061530364753,
+              -5.717541114467789
+            ],
+            [
+              95.53661528226316,
+              -5.71738830171139
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "fid": 12,
+        "part_id": "B4_EV1_NEW_ROOF",
+        "object_id": "B4_EV1_NEW_ROOF",
+        "group_id": "B4_EV1",
+        "parent_connector_id": "B1_ELEV_B1_B4",
+        "connector_id": "EV1",
+        "floor_id": "B4",
+        "object_type": "elevator_roof",
+        "render_mode": "extrude",
+        "z_bottom": -25.15,
+        "z_top": -25.0,
+        "height_m": 0.15,
+        "color": "#E0E2E3",
+        "opacity": 1,
+        "walkable": 0,
+        "obstacle": 0,
+        "blocks_walkable": false,
+        "network_enabled": false,
+        "render_auto_enclosure": false,
+        "source": "B1 elevator connector z_to; B2 shaft reference footprint and rebuilt B2 visual dimensions; B4 door direction and enclosure dimensions assumed",
+        "confidence": "approximate",
+        "placement_status": "pending_b4_verification",
+        "notes": "Flush display cap; not physical closure of the inter-floor shaft.",
+        "thickness_m": 0.15
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              93.32454136642447,
+              -2.809976161445146
+            ],
+            [
+              93.32825449846577,
+              -5.778006373130392
+            ],
+            [
+              96.64500969436381,
+              -5.777078090120069
+            ],
+            [
+              96.65057939242575,
+              -2.8084290230945994
+            ],
+            [
+              93.32454136642447,
+              -2.809976161445146
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

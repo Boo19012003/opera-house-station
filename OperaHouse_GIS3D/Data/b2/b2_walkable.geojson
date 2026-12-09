@@ -1,0 +1,8 @@
+{
+"type": "FeatureCollection",
+"name": "b2_walkable",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{"type":"Feature","properties":{"fid":1,"part_id":"B2_WALKABLE_FIXED","object_id":"B2_WALKABLE_FIXED","floor_id":"B2","object_type":"walkable_area","render_mode":"none","z_bottom":-15.6,"z_top":-15.6,"height_m":0,"color":"#E0E2E3","opacity":1,"walkable":1,"obstacle":0,"source":"b2_walkable.geojson make_valid","confidence":"source_geometry","placement_status":"source_geometry"},"geometry":{"type":"Polygon","coordinates":[[[162.470051224581226,-2.811023920376551],[29.434560776948771,-2.811035798492925],[29.448906055079654,-6.535043862311622],[24.700189386396961,-6.536401026263816],[24.7,-17.875],[167.2,-17.875],[167.199852438943196,-6.536353538058643],[162.485429754327527,-6.536459649442757],[162.470051224581226,-2.811023920376551]]]}}
+]
+}

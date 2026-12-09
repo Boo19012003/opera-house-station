@@ -1,0 +1,9 @@
+{
+"type": "FeatureCollection",
+"name": "b2_tactile",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:EPSG::4979" } },
+"features": [
+{"type":"Feature","properties":{"fid":1,"part_id":"B2_TACTILE_PLATFORM","object_id":"B2_TACTILE_PLATFORM","floor_id":"B2","object_type":"tactile_paving","render_mode":"surface","z_bottom":-15.595,"z_top":-15.595,"height_m":0,"color":"#E2B74E","opacity":1,"walkable":1,"obstacle":0,"source":"Photo interpretation; provisional placement","confidence":"approximate","placement_status":"approximate","width_m":0.3,"notes":"Provisional continuous strip; not safety-certified"},"geometry":{"type":"Polygon","coordinates":[[[167.0,-17.2,-15.595],[167.0,-16.9,-15.595],[24.9,-16.9,-15.595],[24.9,-17.2,-15.595],[167.0,-17.2,-15.595]]]}},
+{"type":"Feature","properties":{"fid":2,"part_id":"B2_TACTILE_EV1","object_id":"B2_TACTILE_EV1","floor_id":"B2","object_type":"tactile_paving","render_mode":"surface","z_bottom":-15.595,"z_top":-15.595,"height_m":0,"color":"#E2B74E","opacity":1,"walkable":1,"obstacle":0,"source":"Photo interpretation; provisional placement","confidence":"approximate","placement_status":"approximate","width_m":0.3,"notes":"Provisional guide line to elevator; not safety-certified"},"geometry":{"type":"Polygon","coordinates":[[[95.137153836780357,-16.9,-15.595],[95.137153836780357,-6.418006373130392,-15.595],[94.837153836780345,-6.418006373130392,-15.595],[94.837153836780345,-16.9,-15.595],[95.137153836780357,-16.9,-15.595]]]}}
+]
+}
