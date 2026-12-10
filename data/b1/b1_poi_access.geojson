@@ -11,18 +11,343 @@
         {
             "type": "Feature",
             "properties": {
+                "fid": 14,
+                "poi_id": "B1_BENCH_01_ACCESS",
+                "connector_id": null,
+                "facility_id": "B1_BENCH_01",
+                "floor_id": "B1",
+                "name": "Ghế chờ 01",
+                "poi_type": "waiting_bench",
+                "z": -8.7,
+                "inside_provisional_walkable": "1",
+                "routing_ready": "0",
+                "placement_status": "approximate",
+                "notes": "Điểm tiếp cận sơ bộ; cần xác minh vị trí ghế và hướng tiếp cận tại thực địa.",
+                "access_direction": null
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    147.97523978843157,
+                    -25.05868910721241
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "fid": 15,
+                "poi_id": "B1_BENCH_02_ACCESS",
+                "connector_id": null,
+                "facility_id": "B1_BENCH_02",
+                "floor_id": "B1",
+                "name": "Ghế chờ 02",
+                "poi_type": "waiting_bench",
+                "z": -8.7,
+                "inside_provisional_walkable": "1",
+                "routing_ready": "0",
+                "placement_status": "approximate",
+                "notes": "Điểm tiếp cận sơ bộ; cần xác minh vị trí ghế và hướng tiếp cận tại thực địa.",
+                "access_direction": null
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    135.51704351868358,
+                    -25.005675506064545
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "fid": 16,
+                "poi_id": "B1_BENCH_03_ACCESS",
+                "connector_id": null,
+                "facility_id": "B1_BENCH_03",
+                "floor_id": "B1",
+                "name": "Ghế chờ 03",
+                "poi_type": "waiting_bench",
+                "z": -8.7,
+                "inside_provisional_walkable": "1",
+                "routing_ready": "0",
+                "placement_status": "approximate",
+                "notes": "Điểm tiếp cận sơ bộ; cần xác minh vị trí ghế và hướng tiếp cận tại thực địa.",
+                "access_direction": null
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    125.44445930058944,
+                    -24.979168705490615
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "fid": 17,
+                "poi_id": "B1_BENCH_04_ACCESS",
+                "connector_id": null,
+                "facility_id": "B1_BENCH_04",
+                "floor_id": "B1",
+                "name": "Ghế chờ 04",
+                "poi_type": "waiting_bench",
+                "z": -8.7,
+                "inside_provisional_walkable": "1",
+                "routing_ready": "0",
+                "placement_status": "approximate",
+                "notes": "Điểm tiếp cận sơ bộ; cần xác minh vị trí ghế và hướng tiếp cận tại thực địa.",
+                "access_direction": null
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    115.26584788019956,
+                    -25.00567550606455
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "fid": 18,
+                "poi_id": "B1_BENCH_05_ACCESS",
+                "connector_id": null,
+                "facility_id": "B1_BENCH_05",
+                "floor_id": "B1",
+                "name": "Ghế chờ 05",
+                "poi_type": "waiting_bench",
+                "z": -8.7,
+                "inside_provisional_walkable": "1",
+                "routing_ready": "0",
+                "placement_status": "approximate",
+                "notes": "Điểm tiếp cận sơ bộ; cần xác minh vị trí ghế và hướng tiếp cận tại thực địa.",
+                "access_direction": null
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.37881126612295,
+                    -25.05868910721241
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "fid": 19,
+                "poi_id": "B1_BENCH_06_ACCESS",
+                "connector_id": null,
+                "facility_id": "B1_BENCH_06",
+                "floor_id": "B1",
+                "name": "Ghế chờ 06",
+                "poi_type": "waiting_bench",
+                "z": -8.7,
+                "inside_provisional_walkable": "1",
+                "routing_ready": "0",
+                "placement_status": "approximate",
+                "notes": "Điểm tiếp cận sơ bộ; cần xác minh vị trí ghế và hướng tiếp cận tại thực địa.",
+                "access_direction": null
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    95.09417264343736,
+                    -25.005675506064545
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "fid": 20,
+                "poi_id": "B1_BENCH_07_ACCESS",
+                "connector_id": null,
+                "facility_id": "B1_BENCH_07",
+                "floor_id": "B1",
+                "name": "Ghế chờ 07",
+                "poi_type": "waiting_bench",
+                "z": -8.7,
+                "inside_provisional_walkable": "1",
+                "routing_ready": "0",
+                "placement_status": "approximate",
+                "notes": "Điểm tiếp cận sơ bộ; cần xác minh vị trí ghế và hướng tiếp cận tại thực địa.",
+                "access_direction": null
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    85.10110882706503,
+                    -25.03218230663849
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "fid": 21,
+                "poi_id": "B1_BENCH_08_ACCESS",
+                "connector_id": null,
+                "facility_id": "B1_BENCH_08",
+                "floor_id": "B1",
+                "name": "Ghế chờ 08",
+                "poi_type": "waiting_bench",
+                "z": -8.7,
+                "inside_provisional_walkable": "1",
+                "routing_ready": "0",
+                "placement_status": "approximate",
+                "notes": "Điểm tiếp cận sơ bộ; cần xác minh vị trí ghế và hướng tiếp cận tại thực địa.",
+                "access_direction": null
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    75.13455181126663,
+                    -25.005675506064556
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "fid": 22,
+                "poi_id": "B1_BENCH_09_ACCESS",
+                "connector_id": null,
+                "facility_id": "B1_BENCH_09",
+                "floor_id": "B1",
+                "name": "Ghế chờ 09",
+                "poi_type": "waiting_bench",
+                "z": -8.7,
+                "inside_provisional_walkable": "1",
+                "routing_ready": "0",
+                "placement_status": "approximate",
+                "notes": "Điểm tiếp cận sơ bộ; cần xác minh vị trí ghế và hướng tiếp cận tại thực địa.",
+                "access_direction": null
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    64.95594039087675,
+                    -24.979168705490622
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "fid": 23,
+                "poi_id": "B1_BENCH_10_ACCESS",
+                "connector_id": null,
+                "facility_id": "B1_BENCH_10",
+                "floor_id": "B1",
+                "name": "Ghế chờ 10",
+                "poi_type": "waiting_bench",
+                "z": -8.7,
+                "inside_provisional_walkable": "1",
+                "routing_ready": "0",
+                "placement_status": "approximate",
+                "notes": "Điểm tiếp cận sơ bộ; cần xác minh vị trí ghế và hướng tiếp cận tại thực địa.",
+                "access_direction": null
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    54.671301768191164,
+                    -25.08519590778635
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "fid": 24,
+                "poi_id": "B1_BENCH_11_ACCESS",
+                "connector_id": null,
+                "facility_id": "B1_BENCH_11",
+                "floor_id": "B1",
+                "name": "Ghế chờ 11",
+                "poi_type": "waiting_bench",
+                "z": -8.7,
+                "inside_provisional_walkable": "1",
+                "routing_ready": "0",
+                "placement_status": "approximate",
+                "notes": "Điểm tiếp cận sơ bộ; cần xác minh vị trí ghế và hướng tiếp cận tại thực địa.",
+                "access_direction": null
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    45.97707117994149,
+                    -25.694852320986776
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "fid": 25,
+                "poi_id": "B1_BENCH_12_ACCESS",
+                "connector_id": null,
+                "facility_id": "B1_BENCH_12",
+                "floor_id": "B1",
+                "name": "Ghế chờ 12",
+                "poi_type": "waiting_bench",
+                "z": -8.7,
+                "inside_provisional_walkable": "1",
+                "routing_ready": "0",
+                "placement_status": "approximate",
+                "notes": "Điểm tiếp cận sơ bộ; cần xác minh vị trí ghế và hướng tiếp cận tại thực địa.",
+                "access_direction": null
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    42.160091897295295,
+                    -25.668345520412846
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "fid": 26,
+                "poi_id": "B1_BENCH_13_ACCESS",
+                "connector_id": null,
+                "facility_id": "B1_BENCH_13",
+                "floor_id": "B1",
+                "name": "Ghế chờ 13",
+                "poi_type": "waiting_bench",
+                "z": -8.7,
+                "inside_provisional_walkable": "1",
+                "routing_ready": "0",
+                "placement_status": "approximate",
+                "notes": "Điểm tiếp cận sơ bộ; cần xác minh vị trí ghế và hướng tiếp cận tại thực địa.",
+                "access_direction": null
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    36.037020964717016,
+                    -26.039440728447893
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
                 "fid": 1,
                 "poi_id": "B1_SVC_WATER_01",
                 "connector_id": null,
-                "facility_id": "B1_VEND_01",
+                "facility_id": null,
                 "floor_id": "B1",
                 "name": "Máy bán nước tự động 01",
                 "poi_type": "water_vending",
                 "z": null,
                 "inside_provisional_walkable": "1",
                 "routing_ready": "0",
-                "placement_status": "pending",
-                "notes": "Temporary local layout; dimensions estimated; verify location, orientation and access area before routing.",
+                "placement_status": null,
+                "notes": null,
                 "access_direction": null
             },
             "geometry": {
@@ -53,7 +378,7 @@
             "geometry": {
                 "type": "Point",
                 "coordinates": [
-                    34.889244619770288,
+                    34.88924461977029,
                     -6.570214691526914
                 ]
             }
@@ -103,7 +428,7 @@
             "geometry": {
                 "type": "Point",
                 "coordinates": [
-                    -20.955544849480368,
+                    -20.95554484948037,
                     -53.288450703081914
                 ]
             }
@@ -153,7 +478,7 @@
             "geometry": {
                 "type": "Point",
                 "coordinates": [
-                    154.479059196632534,
+                    154.47905919663253,
                     -23.375526255399635
                 ]
             }
@@ -178,7 +503,7 @@
             "geometry": {
                 "type": "Point",
                 "coordinates": [
-                    157.784551348716832,
+                    157.78455134871683,
                     -21.058965966658292
                 ]
             }
@@ -187,7 +512,7 @@
             "type": "Feature",
             "properties": {
                 "fid": 8,
-                "poi_id": "B1_FAC_ASSIST",
+                "poi_id": "B1_FAC_ASSIST_2",
                 "connector_id": null,
                 "facility_id": "B1_ASSIST_2",
                 "floor_id": "B1",
@@ -203,7 +528,7 @@
             "geometry": {
                 "type": "Point",
                 "coordinates": [
-                    145.434456355868349,
+                    145.43445635586835,
                     -8.200382926823684
                 ]
             }
@@ -228,7 +553,7 @@
             "geometry": {
                 "type": "Point",
                 "coordinates": [
-                    159.882710559721119,
+                    159.88271055972112,
                     27.939721262619692
                 ]
             }
@@ -239,21 +564,21 @@
                 "fid": 10,
                 "poi_id": "B1_SVC_WATER_02",
                 "connector_id": null,
-                "facility_id": "B1_VEND_01",
+                "facility_id": null,
                 "floor_id": "B1",
                 "name": "Máy bán nước tự động 02",
                 "poi_type": "water_vending",
                 "z": null,
                 "inside_provisional_walkable": null,
                 "routing_ready": null,
-                "placement_status": "pending",
-                "notes": "Temporary local layout; dimensions estimated; verify location, orientation and access area before routing.",
+                "placement_status": null,
+                "notes": null,
                 "access_direction": null
             },
             "geometry": {
                 "type": "Point",
                 "coordinates": [
-                    158.767530107692437,
+                    158.76753010769244,
                     -20.935505645639047
                 ]
             }
@@ -268,7 +593,7 @@
                 "floor_id": "B1",
                 "name": "Nhà vệ sinh",
                 "poi_type": "restroom",
-                "z": null,
+                "z": -15.6,
                 "inside_provisional_walkable": "1",
                 "routing_ready": "0",
                 "placement_status": "approximate",
@@ -278,7 +603,7 @@
             "geometry": {
                 "type": "Point",
                 "coordinates": [
-                    94.987153836780351,
+                    94.98715383678035,
                     -6.318006373130392
                 ]
             }
@@ -289,21 +614,21 @@
                 "fid": 13,
                 "poi_id": "B1_SVC_WATER_03",
                 "connector_id": null,
-                "facility_id": "B1_VEND_03",
+                "facility_id": null,
                 "floor_id": "B1",
                 "name": "Máy bán nước tự động 03",
                 "poi_type": "water_vending",
                 "z": null,
                 "inside_provisional_walkable": null,
                 "routing_ready": null,
-                "placement_status": "pending",
-                "notes": "Temporary local layout; dimensions estimated; verify location, orientation and access area before routing.",
+                "placement_status": null,
+                "notes": null,
                 "access_direction": null
             },
             "geometry": {
                 "type": "Point",
                 "coordinates": [
-                    144.855720695886333,
+                    144.85572069588633,
                     17.675243443073434
                 ]
             }
@@ -328,8 +653,8 @@
             "geometry": {
                 "type": "Point",
                 "coordinates": [
-                    179.447095444867671,
-                    35.129971621007648
+                    179.44709544486767,
+                    35.12997162100765
                 ]
             }
         }

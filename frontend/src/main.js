@@ -129,6 +129,8 @@ let b1RoutePreview = null;
 let stationRoutePreview = null;
 let stationDestinations = [];
 let stationPaths = null;
+let startOptions = [];
+let startLabelOf = item => item.name ?? item.code ?? item.id;
 
 function resize() {
   const w = host.clientWidth, h = host.clientHeight;
@@ -321,6 +323,25 @@ function orderStartsByLevel(starts) {
     || (a.name ?? a.code ?? '').localeCompare(b.name ?? b.code ?? '', 'vi')
     || a.id.localeCompare(b.id, 'vi'));
 }
+function updateStartPositions() {
+  const level = ui('start-level').value;
+  const previous = ui('start').value;
+  const starts = startOptions.filter(start => start.level_code === level);
+  fillSelect(ui('start'), [{ id: '', label: 'Chọn vị trí đang đứng' }, ...starts],
+    item => item.label ?? startLabelOf(item));
+  if (starts.some(start => start.id === previous)) ui('start').value = previous;
+  ui('start').disabled = !level || !starts.length;
+}
+function fillStartControls(starts, labelOf) {
+  startOptions = orderStartsByLevel(starts);
+  startLabelOf = labelOf;
+  const levels = [...new Set(startOptions.map(start => start.level_code))];
+  const labels = { G: 'G · Mặt đất', B1: 'B1', B2: 'B2', B4: 'B4' };
+  fillSelect(ui('start-level'), [{ id: '', label: 'Chọn tầng đang đứng' },
+    ...levels.map(level => ({ id: level, label: labels[level] ?? level }))], item => item.label);
+  ui('start-level').disabled = !levels.length;
+  updateStartPositions();
+}
 function fillDestinationCategories(destinations) {
   const categories = new Map();
   for (const item of destinations) {
@@ -375,7 +396,11 @@ async function loadStation() {
   stationDestinations = [];
   stationPaths = null;
   resetWorld(); ui('result').textContent = 'Đang đọc dữ liệu nhà ga...';
+  startOptions = [];
+  ui('start-level').replaceChildren();
+  ui('start-level').disabled = true;
   ui('start').replaceChildren();
+  ui('start').disabled = true;
   fillDestinationCategories([]);
   ui('level-options').replaceChildren();
   updateLevels();
@@ -476,14 +501,14 @@ async function loadStation() {
     ui('ticket').disabled = showPreview;
     if (showStationPreview) {
       stationRoutePreview = stationRoutes;
-      fillSelect(ui('start'), orderStartsByLevel(stationRoutePreview.starts), start => `${start.level_code} · ${start.name}`);
+      fillStartControls(stationRoutePreview.starts, start => `${start.name}`);
       updateStationDestinations();
     } else if (showPreview) {
       b1RoutePreview = { ...b1Routes, z: data.levels.find(level => level.code === 'B1').floor_z_m };
-      fillSelect(ui('start'), orderStartsByLevel(b1RoutePreview.starts), start => start.name);
+      fillStartControls(b1RoutePreview.starts, start => start.name);
       updatePreviewDestinations();
     } else {
-      fillSelect(ui('start'), orderStartsByLevel(nodes), n => `${n.code} — ${n.level_code}`);
+      fillStartControls(nodes, n => `${n.code} — ${n.level_code}`);
       fillDestinationCategories(pois);
     }
     updateLevels();
@@ -592,6 +617,12 @@ function routeSelectionChanged() {
   else findRoute();
 }
 ui('station').addEventListener('change', loadStation);
+ui('start-level').addEventListener('change', () => {
+  updateStartPositions();
+  updateStationDestinations();
+  updatePreviewDestinations();
+  routeSelectionChanged();
+});
 ui('start').addEventListener('change', () => {
   updateStationDestinations();
   updatePreviewDestinations();

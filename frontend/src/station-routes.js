@@ -18,14 +18,20 @@ export function stationRoutesMatchScene(preview, scene) {
 }
 
 export function findPreviewRoutes(preview, start, profile, hasTicket) {
+  const walkTypes = ['WALK', 'GATE', 'DOOR', 'ENTRANCE'];
+  const allowedTypes = {
+    ELEVATOR_ONLY: new Set([...walkTypes, 'ELEVATOR']),
+    STEP_FREE: new Set([...walkTypes, 'ELEVATOR']),
+    STAIRS_ONLY: new Set([...walkTypes, 'STAIRS']),
+    WALK_ONLY: new Set(walkTypes),
+  }[profile];
   const adjacency = new Map();
   function add(from, to, distance, segment) {
     if (!adjacency.has(from)) adjacency.set(from, []);
     adjacency.get(from).push({ to, distance, segment });
   }
   for (const [a, b, distance, levels, kind, gate, coordinates, forwardOnly = false] of preview.edges) {
-    if (kind === 'STAIRS' && profile !== 'DEFAULT' && profile !== 'STAIRS_ONLY') continue;
-    if (kind === 'ESCALATOR' && profile !== 'DEFAULT') continue;
+    if (allowedTypes && !allowedTypes.has(kind)) continue;
     if (gate !== 'exit' && (gate !== 'entry' || hasTicket)) {
       add(a, b, distance, { levels, coordinates, kind });
     }

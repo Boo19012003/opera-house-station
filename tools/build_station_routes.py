@@ -171,6 +171,41 @@ def stair_line(parts, start_z, end_z):
     return path
 
 
+def elevator_stops(scene, levels, zones):
+    """Find matching elevator doors on different floors and return walkable access points."""
+    zones_by_floor = {'G': ('G',), 'B1': ('B1', 'B1_PAID'), 'B2': ('B2',), 'B4': ('B4',)}
+    level_by_id = {level['id']: level['code'] for level in levels.values()}
+    doors_by_floor = defaultdict(list)
+    for obstacle in scene['obstacles']:
+        if obstacle['obstacle_type'] != 'ELEVATOR_DOOR':
+            continue
+        floor = level_by_id.get(obstacle['level_id'])
+        if floor in zones_by_floor and any(zone in zones and not zones[zone].is_empty
+                                           for zone in zones_by_floor[floor]):
+            doors_by_floor[floor].append(shape(obstacle['geometry']))
+
+    stops = []
+    for floor, doors in doors_by_floor.items():
+        # Buffering merges the two door leaves into one stop while keeping separate lifts apart.
+        grouped = unary_union([door.buffer(0.35) for door in doors])
+        components = [grouped] if grouped.geom_type == 'Polygon' else list(grouped.geoms)
+        for index, footprint in enumerate(components):
+            center = footprint.centroid
+            approaches = []
+            for zone in zones_by_floor[floor]:
+                if zone not in zones or zones[zone].is_empty:
+                    continue
+                access = snap(center, zones[zone], 3.0)
+                if access is not None:
+                    approaches.append((math.dist((center.x, center.y), access), zone, access))
+            if not approaches:
+                continue
+            _, zone, access = min(approaches)
+            stops.append({'floor': floor, 'zone': zone, 'index': index,
+                          'center': (center.x, center.y), 'access': access})
+    return stops
+
+
 def entrance_four_landing(path, parts, ground_z):
     start, end = path[-2:]
     dx, dy = (end[i] - start[i] for i in range(2))
@@ -276,6 +311,21 @@ def build_preview(scene):
                 connect(junction, ground_one, [*escalator, (*ground, zb)], floors_, 'ESCALATOR', forward_only=True)
                 a, path = junction, path[2:]
         connect(a, b, path, floors_, 'STAIRS')
+
+    elevator_accesses = elevator_stops(scene, levels, zones)
+    for index, first in enumerate(elevator_accesses):
+        for second in elevator_accesses[index + 1:]:
+            if first['floor'] == second['floor'] or math.dist(first['center'], second['center']) > 5.0:
+                continue
+            first_level, second_level = levels[first['floor']], levels[second['floor']]
+            a = terminal(first['zone'], f"elevator-{first['floor']}-{first['index']}", first['access'],
+                         name='Thang máy')
+            b = terminal(second['zone'], f"elevator-{second['floor']}-{second['index']}", second['access'],
+                         name='Thang máy')
+            connect(a, b,
+                    [(*first['access'], first_level['floor_z_m']),
+                     (*second['access'], second_level['floor_z_m'])],
+                    [first['floor'], second['floor']], 'ELEVATOR')
 
     b1 = levels.get('B1', {})
     if 'B1' in zones:
