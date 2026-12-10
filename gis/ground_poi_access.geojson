@@ -1,0 +1,137 @@
+{
+    "type": "FeatureCollection",
+    "name": "ground_poi_access",
+    "crs": {
+        "type": "name",
+        "properties": {
+            "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+        }
+    },
+    "features": [
+        {
+            "type": "Feature",
+            "properties": {
+                "fid": null,
+                "poi_id": null,
+                "connector_id": null,
+                "facility_id": null,
+                "floor_id": null,
+                "name": "Lối vào cầu thang bộ 04",
+                "poi_type": null,
+                "z": 0.0,
+                "inside_provisional_walkable": null,
+                "routing_ready": null,
+                "placement_status": null,
+                "notes": null,
+                "access_direction": null
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    186.224553016615488,
+                    31.453809716410497
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "fid": null,
+                "poi_id": null,
+                "connector_id": null,
+                "facility_id": null,
+                "floor_id": null,
+                "name": "Thang máy 04",
+                "poi_type": null,
+                "z": 0.0,
+                "inside_provisional_walkable": null,
+                "routing_ready": null,
+                "placement_status": null,
+                "notes": null,
+                "access_direction": null
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    184.077502170126991,
+                    35.906952212831058
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "fid": null,
+                "poi_id": null,
+                "connector_id": null,
+                "facility_id": null,
+                "floor_id": null,
+                "name": "Thang bộ 05",
+                "poi_type": null,
+                "z": 0.0,
+                "inside_provisional_walkable": null,
+                "routing_ready": null,
+                "placement_status": null,
+                "notes": null,
+                "access_direction": null
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    147.047501768344091,
+                    -25.615331919264957
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "fid": null,
+                "poi_id": null,
+                "connector_id": null,
+                "facility_id": null,
+                "floor_id": null,
+                "name": "Thang bộ 03",
+                "poi_type": null,
+                "z": 0.0,
+                "inside_provisional_walkable": null,
+                "routing_ready": null,
+                "placement_status": null,
+                "notes": null,
+                "access_direction": null
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -14.498194329484074,
+                    -49.955201546277969
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "fid": null,
+                "poi_id": null,
+                "connector_id": null,
+                "facility_id": null,
+                "floor_id": null,
+                "name": "Thang bộ 02",
+                "poi_type": null,
+                "z": 0.0,
+                "inside_provisional_walkable": null,
+                "routing_ready": null,
+                "placement_status": null,
+                "notes": null,
+                "access_direction": null
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -26.784096395501535,
+                    -1.89174540559587
+                ]
+            }
+        }
+    ]
+}

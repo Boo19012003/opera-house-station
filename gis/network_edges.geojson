@@ -1,0 +1,447 @@
+{
+  "type": "FeatureCollection",
+  "name": "network_edges_v3",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "edge_id": "E_V_0001",
+        "from_node": "N_G_0001",
+        "to_node": "N_B1_0022",
+        "from_floor": "G",
+        "to_floor": "B1",
+        "edge_type": "stairs",
+        "length_m": 27.963,
+        "direction": 0,
+        "wheelchair": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            186.2245530166155,
+            31.453809716410497,
+            0.0
+          ],
+          [
+            159.88271055972112,
+            27.939721262619692,
+            -8.7
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "edge_id": "E_V_0002",
+        "from_node": "N_G_0002",
+        "to_node": "N_B1_0026",
+        "from_floor": "G",
+        "to_floor": "B1",
+        "edge_type": "elevator",
+        "length_m": 9.886,
+        "direction": 0,
+        "wheelchair": null
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            184.077502170127,
+            35.90695221283106,
+            0.0
+          ],
+          [
+            179.44709544486767,
+            35.12997162100765,
+            -8.7
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "edge_id": "E_V_0003",
+        "from_node": "N_G_0003",
+        "to_node": "N_B1_0019",
+        "from_floor": "G",
+        "to_floor": "B1",
+        "edge_type": "stairs",
+        "length_m": 11.659,
+        "direction": 0,
+        "wheelchair": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            147.0475017683441,
+            -25.615331919264957,
+            0.0
+          ],
+          [
+            154.47905919663253,
+            -23.375526255399635,
+            -8.7
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "edge_id": "E_V_0004",
+        "from_node": "N_G_0004",
+        "to_node": "N_B1_0017",
+        "from_floor": "G",
+        "to_floor": "B1",
+        "edge_type": "stairs",
+        "length_m": 11.336,
+        "direction": 0,
+        "wheelchair": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -14.498194329484074,
+            -49.95520154627797,
+            0.0
+          ],
+          [
+            -20.95554484948037,
+            -53.288450703081914,
+            -8.7
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "edge_id": "E_V_0005",
+        "from_node": "N_G_0005",
+        "to_node": "N_B1_0016",
+        "from_floor": "G",
+        "to_floor": "B1",
+        "edge_type": "stairs",
+        "length_m": 31.639,
+        "direction": 0,
+        "wheelchair": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -26.784096395501535,
+            -1.89174540559587,
+            0.0
+          ],
+          [
+            3.262386714407754,
+            -6.640094791957312,
+            -8.7
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "edge_id": "E_V_0006",
+        "from_node": "N_B1_0072",
+        "to_node": "N_B2_0011",
+        "from_floor": "B1",
+        "to_floor": "B2",
+        "edge_type": "elevator",
+        "length_m": 6.9,
+        "direction": 0,
+        "wheelchair": null
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            95.00734169555803,
+            -6.243598754125085,
+            -8.7
+          ],
+          [
+            95.07878401417221,
+            -6.244193174675833,
+            -15.6
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "edge_id": "E_V_0007",
+        "from_node": "N_B2_0011",
+        "to_node": "N_B4_0010",
+        "from_floor": "B2",
+        "to_floor": "B4",
+        "edge_type": "elevator",
+        "length_m": 12.201,
+        "direction": 0,
+        "wheelchair": null
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            95.07878401417221,
+            -6.244193174675833,
+            -15.6
+          ],
+          [
+            94.92352176914711,
+            -6.241647891970504,
+            -27.8
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "edge_id": "E_V_0008",
+        "from_node": "N_B1_0066",
+        "to_node": "N_B2_0012",
+        "from_floor": "B1",
+        "to_floor": "B2",
+        "edge_type": "stairs",
+        "length_m": 18.974,
+        "direction": 0,
+        "wheelchair": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            62.04041332847771,
+            -8.635263201019656,
+            -8.7
+          ],
+          [
+            44.36512637003904,
+            -8.685769727701807,
+            -15.6
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "edge_id": "E_V_0009",
+        "from_node": "N_B1_0067",
+        "to_node": "N_B2_0013",
+        "from_floor": "B1",
+        "to_floor": "B2",
+        "edge_type": "escalator",
+        "length_m": 17.052,
+        "direction": null,
+        "wheelchair": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            84.65137636245306,
+            -9.241233452808455,
+            -8.7
+          ],
+          [
+            69.0694645049436,
+            -8.632756126553947,
+            -15.6
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "edge_id": "E_V_0010",
+        "from_node": "N_B1_0070",
+        "to_node": "N_B2_0014",
+        "from_floor": "B1",
+        "to_floor": "B2",
+        "edge_type": "stairs",
+        "length_m": 20.714,
+        "direction": 0,
+        "wheelchair": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            126.99052257829561,
+            -8.853216587764019,
+            -8.7
+          ],
+          [
+            146.52020249612917,
+            -8.6385420611002,
+            -15.6
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "edge_id": "E_V_0011",
+        "from_node": "N_B1_0069",
+        "to_node": "N_B2_0015",
+        "from_floor": "B1",
+        "to_floor": "B2",
+        "edge_type": "escalator",
+        "length_m": 16.98,
+        "direction": null,
+        "wheelchair": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            105.34488512051753,
+            -7.723859024591311,
+            -8.7
+          ],
+          [
+            120.857454324085,
+            -7.966946031278223,
+            -15.6
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "edge_id": "E_V_0012",
+        "from_node": "N_B2_0032",
+        "to_node": "N_B4_0011",
+        "from_floor": "B2",
+        "to_floor": "B4",
+        "edge_type": "stairs",
+        "length_m": 34.151,
+        "direction": 0,
+        "wheelchair": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            44.474103063411214,
+            -4.653632072931231,
+            -15.6
+          ],
+          [
+            76.37208806306144,
+            -4.669989440751163,
+            -27.8
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "edge_id": "E_V_0013",
+        "from_node": "N_B2_0029",
+        "to_node": "N_B4_0012",
+        "from_floor": "B2",
+        "to_floor": "B4",
+        "edge_type": "escalator",
+        "length_m": 25.199,
+        "direction": 1,
+        "wheelchair": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            69.0483474188373,
+            -4.708120419617325,
+            -15.6
+          ],
+          [
+            91.09661578188063,
+            -4.709749641612058,
+            -27.8
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "edge_id": "E_V_0014",
+        "from_node": "N_B2_0031",
+        "to_node": "N_B4_0013",
+        "from_floor": "B2",
+        "to_floor": "B4",
+        "edge_type": "stairs",
+        "length_m": 34.38,
+        "direction": 0,
+        "wheelchair": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            145.76793955285046,
+            -4.59914372624514,
+            -15.6
+          ],
+          [
+            113.62538943656944,
+            -4.522273392745783,
+            -27.8
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "edge_id": "E_V_0015",
+        "from_node": "N_B2_0030",
+        "to_node": "N_B4_0014",
+        "from_floor": "B2",
+        "to_floor": "B4",
+        "edge_type": "escalator",
+        "length_m": 25.082,
+        "direction": 1,
+        "wheelchair": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            120.97574181068,
+            -4.708120419617325,
+            -15.6
+          ],
+          [
+            99.0612703338817,
+            -4.725896009172152,
+            -27.8
+          ]
+        ]
+      }
+    }
+  ]
+}

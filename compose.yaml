@@ -41,6 +41,9 @@ services:
     volumes:
       - ./frontend:/web
       - ./data/viewer:/data/viewer:ro
+      - ./data/network_nodes.geojson:/data/network_nodes.geojson:ro
+      - ./data/network_edges.geojson:/data/network_edges.geojson:ro
+      - ./gis/network_nodes_v1_normalized.geojson:/gis/network_nodes_v1_normalized.geojson:ro
     ports:
       - "127.0.0.1:5173:5173"
     command: sh -c "npm install && npm run dev -- --mode docker"

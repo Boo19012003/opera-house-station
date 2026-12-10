@@ -6,6 +6,7 @@ import { defineConfig, normalizePath } from 'vite';
 const frontend = fileURLToPath(new URL('.', import.meta.url));
 const data = resolve(frontend, '../data');
 const viewer = resolve(data, 'viewer');
+const nodeReference = resolve(frontend, '../gis/network_nodes_v1_normalized.geojson');
 const dataPrefix = '@station-data/';
 
 function stationData() {
@@ -31,7 +32,9 @@ function stationData() {
 export default defineConfig(({ mode }) => ({
   plugins: [stationData()],
   server: {
-    fs: { allow: [frontend, viewer] },
+    fs: {
+      allow: [frontend, viewer, nodeReference, resolve(data, 'network_nodes.geojson'), resolve(data, 'network_edges.geojson')],
+    },
     proxy: {
       '/api/': {
         target: mode === 'docker' ? 'http://api:8000' : 'http://127.0.0.1:8000',

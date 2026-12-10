@@ -1,14 +1,472 @@
 {
-"type": "FeatureCollection",
-"name": "b2_walls",
-"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
-"features": [
-{"type":"Feature","properties":{"fid":1,"part_id":"B2_WALL_BOUNDARY_02","object_id":"B2_WALL_BOUNDARY_02","floor_id":"B2","object_type":"wall","render_mode":"extrude","z_bottom":-15.6,"z_top":-12.8,"height_m":2.8,"color":"#E0E2E3","opacity":1,"walkable":0,"obstacle":1,"source":"b2_walkable outer boundary; assumed wall thickness and height","confidence":"approximate","placement_status":"approximate","wall_type":"perimeter_finish","length_m":null,"thickness_m":0.2,"notes":null},"geometry":{"type":"Polygon","coordinates":[[[167.400000000016945,-17.875],[167.39984983610313,-6.336349036502273],[162.685434545974942,-6.336455147719954],[162.735876453310823,-2.548609156564634],[29.300423337400929,-2.548621070391803],[29.248948166310274,-6.335101001296811],[24.500192725975307,-6.336458176329787],[24.499999999972101,-17.875],[24.7,-17.875],[24.700189386396961,-6.536401026263816],[29.448906055079654,-6.535043862311622],[29.434892300599728,-2.675016767607353],[162.470382748232169,-2.675004889490979],[162.485429754327527,-6.536459649442757],[167.199852438943196,-6.536353538058643],[167.2,-17.875],[167.400000000016945,-17.875]]]}},
-{"type":"Feature","properties":{"fid":2,"part_id":"B2_WALL_FACADE_01","object_id":"B2_WALL_FACADE_01","floor_id":"B2","object_type":"wall","render_mode":"extrude","z_bottom":-15.6,"z_top":-12.8,"height_m":2.8,"color":"#E0E2E3","opacity":1,"walkable":0,"obstacle":1,"source":"Photo interpretation; provisional placement","confidence":"approximate","placement_status":"approximate","wall_type":"partition","length_m":10.522600470040974,"thickness_m":0.2,"notes":"Provisional corridor frontage; openings retained for existing lobby groups. Check actual location in QGIS."},"geometry":{"type":"Polygon","coordinates":[[[39.972672415966173,-10.55],[39.974062975583109,-2.810023621145616],[39.769769530527718,-2.811536905923804],[39.769447256917154,-10.350994902830111],[24.699148579202557,-10.348977],[24.695113153127377,-10.549852],[39.972672415966173,-10.55]]]}},
-{"type":"Feature","properties":{"fid":3,"part_id":"B2_WALL_FACADE_02","object_id":"B2_WALL_FACADE_02","floor_id":"B2","object_type":"wall","render_mode":"extrude","z_bottom":-15.6,"z_top":-12.8,"height_m":2.8,"color":"#E0E2E3","opacity":1,"walkable":0,"obstacle":1,"source":"Photo interpretation; provisional placement","confidence":"approximate","placement_status":"approximate","wall_type":"partition","length_m":19.392209200702155,"thickness_m":0.2,"notes":"Provisional corridor frontage; openings retained for existing lobby groups. Check actual location in QGIS."},"geometry":{"type":"Polygon","coordinates":[[[64.363866479290991,-10.55],[64.3627909961847,-2.811473852391382],[64.1516877696275,-2.812230494780475],[64.152276269262998,-10.351443283505123],[44.971657278588836,-10.351345142025057],[44.971657278588836,-10.55],[64.363866479290991,-10.55]]]}},
-{"type":"Feature","properties":{"fid":4,"part_id":"B2_WALL_FACADE_03","object_id":"B2_WALL_FACADE_03","floor_id":"B2","object_type":"wall","render_mode":"extrude","z_bottom":-15.6,"z_top":-12.8,"height_m":2.8,"color":"#E0E2E3","opacity":1,"walkable":0,"obstacle":1,"source":"Photo interpretation; provisional placement","confidence":"approximate","placement_status":"approximate","wall_type":"partition","length_m":22.621524444783518,"thickness_m":0.2,"notes":"Provisional corridor frontage; openings retained for existing lobby groups. Check actual location in QGIS."},"geometry":{"type":"Polygon","coordinates":[[[84.686766043094309,-10.532788356512697],[84.682829179897553,-2.81188953864132],[84.476175179897552,-2.808900334141197],[84.47951453108567,-10.3506461623051],[69.365629391996833,-10.35],[69.365629391996833,-10.55],[84.686766043094309,-10.532788356512697]]]}},
-{"type":"Feature","properties":{"fid":5,"part_id":"B2_WALL_FACADE_04","object_id":"B2_WALL_FACADE_04","floor_id":"B2","object_type":"wall","render_mode":"extrude","z_bottom":-15.6,"z_top":-12.8,"height_m":2.8,"color":"#E0E2E3","opacity":1,"walkable":0,"obstacle":1,"source":"Photo interpretation; provisional placement","confidence":"approximate","placement_status":"approximate","wall_type":"partition","length_m":22.621090149777245,"thickness_m":0.2,"notes":"Provisional corridor frontage; openings retained for existing lobby groups. Check actual location in QGIS."},"geometry":{"type":"Polygon","coordinates":[[[120.608243986557596,-10.55],[120.608243986557596,-10.35],[104.001765966630643,-10.349596250351933],[104.001422678805469,-2.807491410602927],[103.800427678805463,-2.80790473270295],[103.800819595933021,-10.55],[120.608243986557596,-10.55]]]}},
-{"type":"Feature","properties":{"fid":6,"part_id":"B2_WALL_FACADE_05","object_id":"B2_WALL_FACADE_05","floor_id":"B2","object_type":"wall","render_mode":"extrude","z_bottom":-15.6,"z_top":-12.8,"height_m":2.8,"color":"#E0E2E3","opacity":1,"walkable":0,"obstacle":1,"source":"Photo interpretation; provisional placement","confidence":"approximate","placement_status":"approximate","wall_type":"partition","length_m":19.515177690726489,"thickness_m":0.2,"notes":"Provisional corridor frontage; openings retained for existing lobby groups. Check actual location in QGIS."},"geometry":{"type":"Polygon","coordinates":[[[145.13614993304941,-10.55],[145.13614993304941,-10.35],[125.799598122743362,-10.350001335650598],[125.801885013102861,-2.808849249104129],[125.609209181397404,-2.808699496964711],[125.620972242322921,-10.55],[145.13614993304941,-10.55]]]}},
-{"type":"Feature","properties":{"fid":7,"part_id":"B2_WALL_FACADE_06","object_id":"B2_WALL_FACADE_06","floor_id":"B2","object_type":"wall","render_mode":"extrude","z_bottom":-15.6,"z_top":-12.8,"height_m":2.8,"color":"#E0E2E3","opacity":1,"walkable":0,"obstacle":1,"source":"Photo interpretation; provisional placement","confidence":"approximate","placement_status":"approximate","wall_type":"partition","length_m":12.348302246794049,"thickness_m":0.2,"notes":"Provisional corridor frontage; openings retained for existing lobby groups. Check actual location in QGIS."},"geometry":{"type":"Polygon","coordinates":[[[167.199865659868209,-10.543957801033878],[167.199865659868209,-10.343957801033879],[150.347455834986164,-10.348071132835065],[150.348774938100519,-2.812971373786443],[150.137419497413561,-2.812971373786444],[150.137260146763595,-10.55],[167.199865659868209,-10.543957801033878]]]}}
-]
+    "type": "FeatureCollection",
+    "name": "b2_walls",
+    "crs": {
+        "type": "name",
+        "properties": {
+            "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+        }
+    },
+    "features": [
+        {
+            "type": "Feature",
+            "properties": {
+                "fid": 1,
+                "part_id": "B2_WALL_BOUNDARY_02",
+                "object_id": "B2_WALL_BOUNDARY_02",
+                "floor_id": "B2",
+                "object_type": "wall",
+                "render_mode": "extrude",
+                "z_bottom": -15.6,
+                "z_top": -12.8,
+                "height_m": 2.8,
+                "color": "#E0E2E3",
+                "opacity": 1,
+                "walkable": 0,
+                "obstacle": 1,
+                "source": "b2_walkable outer boundary; assumed wall thickness and height",
+                "confidence": "approximate",
+                "placement_status": "approximate",
+                "wall_type": "perimeter_finish",
+                "length_m": null,
+                "thickness_m": 0.2,
+                "notes": null
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            167.400000000016945,
+                            -17.875
+                        ],
+                        [
+                            167.39984983610313,
+                            -6.336349036502273
+                        ],
+                        [
+                            162.685434545974942,
+                            -6.336455147719954
+                        ],
+                        [
+                            162.735876453310823,
+                            -2.548609156564634
+                        ],
+                        [
+                            29.300423337400929,
+                            -2.548621070391803
+                        ],
+                        [
+                            29.248948166310274,
+                            -6.335101001296811
+                        ],
+                        [
+                            24.500192725975307,
+                            -6.336458176329787
+                        ],
+                        [
+                            24.499999999972101,
+                            -17.875
+                        ],
+                        [
+                            24.7,
+                            -17.875
+                        ],
+                        [
+                            24.700189386396961,
+                            -6.536401026263816
+                        ],
+                        [
+                            29.448906055079654,
+                            -6.535043862311622
+                        ],
+                        [
+                            29.434892300599728,
+                            -2.675016767607353
+                        ],
+                        [
+                            162.470382748232169,
+                            -2.675004889490979
+                        ],
+                        [
+                            162.485429754327527,
+                            -6.536459649442757
+                        ],
+                        [
+                            167.199852438943196,
+                            -6.536353538058643
+                        ],
+                        [
+                            167.2,
+                            -17.875
+                        ],
+                        [
+                            167.400000000016945,
+                            -17.875
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "fid": 2,
+                "part_id": "B2_WALL_FACADE_01",
+                "object_id": "B2_WALL_FACADE_01",
+                "floor_id": "B2",
+                "object_type": "wall",
+                "render_mode": "extrude",
+                "z_bottom": -15.6,
+                "z_top": -12.8,
+                "height_m": 2.8,
+                "color": "#E0E2E3",
+                "opacity": 1,
+                "walkable": 0,
+                "obstacle": 1,
+                "source": "Photo interpretation; provisional placement",
+                "confidence": "approximate",
+                "placement_status": "approximate",
+                "wall_type": "partition",
+                "length_m": 10.522600470040974,
+                "thickness_m": 0.2,
+                "notes": "Provisional corridor frontage; openings retained for existing lobby groups. Check actual location in QGIS."
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            39.972672415966173,
+                            -10.55
+                        ],
+                        [
+                            39.974062975583109,
+                            -2.810023621145616
+                        ],
+                        [
+                            39.769769530527718,
+                            -2.811536905923804
+                        ],
+                        [
+                            39.769447256917154,
+                            -10.350994902830111
+                        ],
+                        [
+                            24.699148579202557,
+                            -10.348977
+                        ],
+                        [
+                            24.695113153127377,
+                            -10.549852
+                        ],
+                        [
+                            39.972672415966173,
+                            -10.55
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "fid": 3,
+                "part_id": "B2_WALL_FACADE_02",
+                "object_id": "B2_WALL_FACADE_02",
+                "floor_id": "B2",
+                "object_type": "wall",
+                "render_mode": "extrude",
+                "z_bottom": -15.6,
+                "z_top": -12.8,
+                "height_m": 2.8,
+                "color": "#E0E2E3",
+                "opacity": 1,
+                "walkable": 0,
+                "obstacle": 1,
+                "source": "Photo interpretation; provisional placement",
+                "confidence": "approximate",
+                "placement_status": "approximate",
+                "wall_type": "partition",
+                "length_m": 19.392209200702155,
+                "thickness_m": 0.2,
+                "notes": "Provisional corridor frontage; openings retained for existing lobby groups. Check actual location in QGIS."
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            64.363866479290991,
+                            -10.55
+                        ],
+                        [
+                            64.3627909961847,
+                            -2.811473852391382
+                        ],
+                        [
+                            64.1516877696275,
+                            -2.812230494780475
+                        ],
+                        [
+                            64.152276269262998,
+                            -10.351443283505123
+                        ],
+                        [
+                            44.971657278588836,
+                            -10.351345142025057
+                        ],
+                        [
+                            44.971657278588836,
+                            -10.55
+                        ],
+                        [
+                            64.363866479290991,
+                            -10.55
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "fid": 4,
+                "part_id": "B2_WALL_FACADE_03",
+                "object_id": "B2_WALL_FACADE_03",
+                "floor_id": "B2",
+                "object_type": "wall",
+                "render_mode": "extrude",
+                "z_bottom": -15.6,
+                "z_top": -12.8,
+                "height_m": 2.8,
+                "color": "#E0E2E3",
+                "opacity": 1,
+                "walkable": 0,
+                "obstacle": 1,
+                "source": "Photo interpretation; provisional placement",
+                "confidence": "approximate",
+                "placement_status": "approximate",
+                "wall_type": "partition",
+                "length_m": 22.621524444783518,
+                "thickness_m": 0.2,
+                "notes": "Provisional corridor frontage; openings retained for existing lobby groups. Check actual location in QGIS."
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            84.686766043094309,
+                            -10.532788356512697
+                        ],
+                        [
+                            84.682829179897553,
+                            -2.81188953864132
+                        ],
+                        [
+                            84.476175179897552,
+                            -2.808900334141197
+                        ],
+                        [
+                            84.47951453108567,
+                            -10.3506461623051
+                        ],
+                        [
+                            69.365629391996833,
+                            -10.35
+                        ],
+                        [
+                            69.365629391996833,
+                            -10.55
+                        ],
+                        [
+                            84.686766043094309,
+                            -10.532788356512697
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "fid": 5,
+                "part_id": "B2_WALL_FACADE_04",
+                "object_id": "B2_WALL_FACADE_04",
+                "floor_id": "B2",
+                "object_type": "wall",
+                "render_mode": "extrude",
+                "z_bottom": -15.6,
+                "z_top": -12.8,
+                "height_m": 2.8,
+                "color": "#E0E2E3",
+                "opacity": 1,
+                "walkable": 0,
+                "obstacle": 1,
+                "source": "Photo interpretation; provisional placement",
+                "confidence": "approximate",
+                "placement_status": "approximate",
+                "wall_type": "partition",
+                "length_m": 22.621090149777245,
+                "thickness_m": 0.2,
+                "notes": "Provisional corridor frontage; openings retained for existing lobby groups. Check actual location in QGIS."
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            120.608243986557596,
+                            -10.55
+                        ],
+                        [
+                            120.608243986557596,
+                            -10.35
+                        ],
+                        [
+                            104.001765966630643,
+                            -10.349596250351933
+                        ],
+                        [
+                            104.001422678805469,
+                            -2.807491410602927
+                        ],
+                        [
+                            103.800427678805463,
+                            -2.80790473270295
+                        ],
+                        [
+                            103.800819595933021,
+                            -10.55
+                        ],
+                        [
+                            120.608243986557596,
+                            -10.55
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "fid": 6,
+                "part_id": "B2_WALL_FACADE_05",
+                "object_id": "B2_WALL_FACADE_05",
+                "floor_id": "B2",
+                "object_type": "wall",
+                "render_mode": "extrude",
+                "z_bottom": -15.6,
+                "z_top": -12.8,
+                "height_m": 2.8,
+                "color": "#E0E2E3",
+                "opacity": 1,
+                "walkable": 0,
+                "obstacle": 1,
+                "source": "Photo interpretation; provisional placement",
+                "confidence": "approximate",
+                "placement_status": "approximate",
+                "wall_type": "partition",
+                "length_m": 19.515177690726489,
+                "thickness_m": 0.2,
+                "notes": "Provisional corridor frontage; openings retained for existing lobby groups. Check actual location in QGIS."
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            145.13614993304941,
+                            -10.55
+                        ],
+                        [
+                            145.13614993304941,
+                            -10.35
+                        ],
+                        [
+                            125.799598122743362,
+                            -10.350001335650598
+                        ],
+                        [
+                            125.801885013102861,
+                            -2.808849249104129
+                        ],
+                        [
+                            125.609209181397404,
+                            -2.808699496964711
+                        ],
+                        [
+                            125.620972242322921,
+                            -10.55
+                        ],
+                        [
+                            145.13614993304941,
+                            -10.55
+                        ]
+                    ]
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "fid": 7,
+                "part_id": "B2_WALL_FACADE_06",
+                "object_id": "B2_WALL_FACADE_06",
+                "floor_id": "B2",
+                "object_type": "wall",
+                "render_mode": "extrude",
+                "z_bottom": -15.6,
+                "z_top": -12.8,
+                "height_m": 2.8,
+                "color": "#E0E2E3",
+                "opacity": 1,
+                "walkable": 0,
+                "obstacle": 1,
+                "source": "Photo interpretation; provisional placement",
+                "confidence": "approximate",
+                "placement_status": "approximate",
+                "wall_type": "partition",
+                "length_m": 12.348302246794049,
+                "thickness_m": 0.2,
+                "notes": "Provisional corridor frontage; openings retained for existing lobby groups. Check actual location in QGIS."
+            },
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                    [
+                        [
+                            167.199865659868209,
+                            -10.543957801033878
+                        ],
+                        [
+                            167.199865659868209,
+                            -10.343957801033879
+                        ],
+                        [
+                            150.347455834986164,
+                            -10.348071132835065
+                        ],
+                        [
+                            150.348774938100519,
+                            -2.812971373786443
+                        ],
+                        [
+                            150.137419497413561,
+                            -2.812971373786444
+                        ],
+                        [
+                            150.137260146763595,
+                            -10.55
+                        ],
+                        [
+                            167.199865659868209,
+                            -10.543957801033878
+                        ]
+                    ]
+                ]
+            }
+        }
+    ]
 }
