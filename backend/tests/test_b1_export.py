@@ -422,9 +422,13 @@ def test_export_imports_modeled_elevator_parts_without_connector_ids(tmp_path):
                     'z_bottom': -8.7, 'z_top': -6.6}, rectangle(2))
     shaft = feature({**common, 'part_id': 'SHAFT', 'floor_id': 'SHAFT_B1_GF', 'object_type': 'elevator_shaft_wall',
                      'z_bottom': -5.9, 'z_top': 0}, rectangle(4))
+    ev1_upper = feature({**common, 'part_id': 'EV1_UPPER', 'floor_id': 'SHAFT_B2_B1',
+                         'object_type': 'elevator_shaft_wall', 'z_bottom': -12.8, 'z_top': -8.7}, rectangle(8))
+    ev1_lower = feature({**common, 'part_id': 'EV1_LOWER', 'floor_id': 'SHAFT_B4_B2',
+                         'object_type': 'elevator_shaft_wall', 'z_bottom': -25.0, 'z_top': -15.6}, rectangle(8))
     ground = feature({**common, 'part_id': 'GROUND_WALL', 'floor_id': 'GROUND', 'object_type': 'elevator_shaft_wall',
                       'z_bottom': 0, 'z_top': 2.8, 'blocks_walkable': True}, rectangle(6))
-    write_layer(tmp_path, 'b1_elevators.geojson', [door, shaft])
+    write_layer(tmp_path, 'b1_elevators.geojson', [door, shaft, ev1_upper, ev1_lower])
     write_layer(tmp_path, 'ground_elevator_walls.geojson', [ground], floor='g')
 
     sql, output = export(tmp_path)
@@ -432,8 +436,10 @@ def test_export_imports_modeled_elevator_parts_without_connector_ids(tmp_path):
     assert 'WARNING b1_elevators.geojson' not in output
     assert 'WARNING ground_elevator_walls.geojson' not in output
     assert re.search(r"'ELEVATOR_SHAFT','[^']+'::json,'B1',-8.7,2.8,'G',0.0,0.0\)", sql)
+    assert re.search(r"'ELEVATOR_SHAFT','[^']+'::json,'B2',-15.6,2.8,'B1',-8.7,0.0\)", sql)
+    assert re.search(r"'ELEVATOR_SHAFT','[^']+'::json,'B4',-27.8,2.8,'B2',-15.6,0.0\)", sql)
     assert re.search(r"'ELEVATOR_FRAME','[^']+'::json,'G',0.0,0.0,'G',0.0,2.8\)", sql)
-    assert "d.file_reference IN ('b1_elevators.geojson') AND l.code='B1'" in sql
+    assert "d.file_reference IN ('b1_elevators.geojson') AND l.code IN ('B1', 'B2', 'B4')" in sql
     assert "d.file_reference IN ('ground_elevator_walls.geojson', 'b1_elevators.geojson') AND l.code='G'" in sql
     door_id, geometry = re.search(
         r"\('([0-9a-f-]+)'::uuid,'ELEVATOR_DOOR','([^']+)'::json,'B1',-8.7,0.0,'B1',-8.7,2.1\)", sql

@@ -1,0 +1,337 @@
+{
+    "type": "FeatureCollection",
+    "name": "b1_poi_access",
+    "crs": {
+        "type": "name",
+        "properties": {
+            "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+        }
+    },
+    "features": [
+        {
+            "type": "Feature",
+            "properties": {
+                "fid": 1,
+                "poi_id": "B1_SVC_WATER_01",
+                "connector_id": null,
+                "facility_id": "B1_VEND_01",
+                "floor_id": "B1",
+                "name": "Máy bán nước tự động 01",
+                "poi_type": "water_vending",
+                "z": null,
+                "inside_provisional_walkable": "1",
+                "routing_ready": "0",
+                "placement_status": "pending",
+                "notes": "Temporary local layout; dimensions estimated; verify location, orientation and access area before routing.",
+                "access_direction": null
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    7.627648063056135,
+                    -4.640030344320975
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "fid": 2,
+                "poi_id": "B1_SVC_TICKET_01",
+                "connector_id": null,
+                "facility_id": null,
+                "floor_id": "B1",
+                "name": "Máy bán vé tự động 01",
+                "poi_type": "ticket_machine",
+                "z": null,
+                "inside_provisional_walkable": "1",
+                "routing_ready": "0",
+                "placement_status": null,
+                "notes": null,
+                "access_direction": null
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    34.889244619770288,
+                    -6.570214691526914
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "fid": 3,
+                "poi_id": "B1_GATE_02",
+                "connector_id": null,
+                "facility_id": null,
+                "floor_id": "B1",
+                "name": "Chân lối vào 2",
+                "poi_type": "entrance_access",
+                "z": null,
+                "inside_provisional_walkable": null,
+                "routing_ready": null,
+                "placement_status": null,
+                "notes": null,
+                "access_direction": null
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    3.262386714407754,
+                    -6.640094791957312
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "fid": 4,
+                "poi_id": "B1_GATE_03",
+                "connector_id": null,
+                "facility_id": null,
+                "floor_id": "B1",
+                "name": "Chân lối vào 3",
+                "poi_type": "entrance_access",
+                "z": null,
+                "inside_provisional_walkable": null,
+                "routing_ready": null,
+                "placement_status": null,
+                "notes": null,
+                "access_direction": null
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -20.955544849480368,
+                    -53.288450703081914
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "fid": 5,
+                "poi_id": "B1_FAC_ASSIST_1",
+                "connector_id": null,
+                "facility_id": "B1_ASSIST_1",
+                "floor_id": "B1",
+                "name": "Phòng hỗ trợ hành khách 1",
+                "poi_type": "assistance_room",
+                "z": null,
+                "inside_provisional_walkable": null,
+                "routing_ready": null,
+                "placement_status": null,
+                "notes": null,
+                "access_direction": null
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    44.63887102572383,
+                    -9.066666040167595
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "fid": 6,
+                "poi_id": "B1_GATE_05",
+                "connector_id": null,
+                "facility_id": null,
+                "floor_id": "B1",
+                "name": "Chân lối vào số 5",
+                "poi_type": "entrance_access",
+                "z": null,
+                "inside_provisional_walkable": null,
+                "routing_ready": null,
+                "placement_status": null,
+                "notes": null,
+                "access_direction": null
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    154.479059196632534,
+                    -23.375526255399635
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "fid": 7,
+                "poi_id": "B2_CHARGE_02_ACCESS",
+                "connector_id": null,
+                "facility_id": "B1_CHARGE_01",
+                "floor_id": "B1",
+                "name": "Thông tin và sạc pin",
+                "poi_type": "phone_charging",
+                "z": null,
+                "inside_provisional_walkable": "1",
+                "routing_ready": "0",
+                "placement_status": null,
+                "notes": null,
+                "access_direction": null
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    157.784551348716832,
+                    -21.058965966658292
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "fid": 8,
+                "poi_id": "B1_FAC_ASSIST",
+                "connector_id": null,
+                "facility_id": "B1_ASSIST_2",
+                "floor_id": "B1",
+                "name": "Phòng hỗ trợ hành khách 2",
+                "poi_type": "assistance_room",
+                "z": null,
+                "inside_provisional_walkable": null,
+                "routing_ready": null,
+                "placement_status": null,
+                "notes": null,
+                "access_direction": null
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    145.434456355868349,
+                    -8.200382926823684
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "fid": 9,
+                "poi_id": "B1_GATE_04",
+                "connector_id": null,
+                "facility_id": null,
+                "floor_id": "B1",
+                "name": "Chân lối vào số 4",
+                "poi_type": "entrance_access",
+                "z": null,
+                "inside_provisional_walkable": null,
+                "routing_ready": null,
+                "placement_status": null,
+                "notes": null,
+                "access_direction": null
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    159.882710559721119,
+                    27.939721262619692
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "fid": 10,
+                "poi_id": "B1_SVC_WATER_02",
+                "connector_id": null,
+                "facility_id": "B1_VEND_01",
+                "floor_id": "B1",
+                "name": "Máy bán nước tự động 02",
+                "poi_type": "water_vending",
+                "z": null,
+                "inside_provisional_walkable": null,
+                "routing_ready": null,
+                "placement_status": "pending",
+                "notes": "Temporary local layout; dimensions estimated; verify location, orientation and access area before routing.",
+                "access_direction": null
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    158.767530107692437,
+                    -20.935505645639047
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "fid": 11,
+                "poi_id": "B1_FAC_TOILET",
+                "connector_id": null,
+                "facility_id": null,
+                "floor_id": "B1",
+                "name": "Nhà vệ sinh",
+                "poi_type": "restroom",
+                "z": null,
+                "inside_provisional_walkable": "1",
+                "routing_ready": "0",
+                "placement_status": "approximate",
+                "notes": null,
+                "access_direction": null
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    94.987153836780351,
+                    -6.318006373130392
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "fid": 13,
+                "poi_id": "B1_SVC_WATER_03",
+                "connector_id": null,
+                "facility_id": "B1_VEND_03",
+                "floor_id": "B1",
+                "name": "Máy bán nước tự động 03",
+                "poi_type": "water_vending",
+                "z": null,
+                "inside_provisional_walkable": null,
+                "routing_ready": null,
+                "placement_status": "pending",
+                "notes": "Temporary local layout; dimensions estimated; verify location, orientation and access area before routing.",
+                "access_direction": null
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    144.855720695886333,
+                    17.675243443073434
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "fid": null,
+                "poi_id": "B1_GATE_04_ELEV",
+                "connector_id": null,
+                "facility_id": null,
+                "floor_id": "B1",
+                "name": "Chân thang máy lối vào 4",
+                "poi_type": "elevator_access",
+                "z": null,
+                "inside_provisional_walkable": null,
+                "routing_ready": null,
+                "placement_status": null,
+                "notes": null,
+                "access_direction": null
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    179.447095444867671,
+                    35.129971621007648
+                ]
+            }
+        }
+    ]
+}

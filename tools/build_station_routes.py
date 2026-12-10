@@ -12,7 +12,7 @@ from shapely.geometry import LineString, Point, shape
 from shapely.ops import nearest_points, unary_union
 from shapely.prepared import prep
 
-from build_b1_ticket_routes import CLEARANCE_M, FACILITY_CATEGORIES, access_point
+from build_b1_ticket_routes import CLEARANCE_M, access_point
 from data_paths import data_path
 
 
@@ -20,13 +20,11 @@ ZONES = {
     'G': ('G', 'PUBLIC'), 'B1': ('B1', 'PUBLIC'),
     'B1_PAID': ('B1', 'PAID'), 'B2': ('B2', 'PAID'), 'B4': ('B4', 'PAID'),
 }
-SERVICES = {
-    'waiting_bench': ('WAITING_BENCH', 'Ghế chờ'),
-    'digital_information': ('INFORMATION', 'Màn hình thông tin'),
-    'information_charging': ('CHARGING', 'Thông tin và sạc pin'),
-    'station_map': ('STATION_MAP', 'Sơ đồ nhà ga và liên lạc nội bộ'),
-    'trash_bin': ('TRASH_BIN', 'Thùng rác'),
-    'elevator': ('ELEVATOR', 'Thang máy EV1'),
+POI_ACCESS_FILES = {
+    'G': 'g/ground_poi_access.geojson',
+    'B1': 'b1/b1_poi_access.geojson',
+    'B2': 'b2/b2_poi_access.geojson',
+    'B4': 'b4/b4_poi_access.geojson',
 }
 BLOCKERS = {'WALL', 'COLUMN', 'BLOCKED_AREA', 'RAILING', 'ELEVATOR_FRAME', 'ELEVATOR_DOOR',
             'ELEVATOR_SHAFT', 'FARE_GATE_BODY', 'TICKET_MACHINE', 'FACILITY', 'ENTRANCE_STRUCTURE'}
@@ -115,7 +113,7 @@ def walking_paths(area, terminals):
                 yield id_, other, paths[end]
 
 
-def stair_paths(obstacles):
+def stair_paths(obstacles, b1_z):
     groups = defaultdict(list)
     sources = (
         ('b1/b1_stairn.geojson', 'B1', 'G'),
@@ -140,6 +138,12 @@ def stair_paths(obstacles):
             id_ = str(uuid.uuid5(uuid.NAMESPACE_URL, f'metro-navigation/OPERA_HOUSE/{level}/{name}/{code}'))
             geometry = obstacles.get(id_, {}).get('surface_geometry')
             if geometry:
+                if b1_z is not None and start == 'B1' and group == '2' and p.get('z_start_b1_m') == 0:
+                    # The first modeled flight includes a display offset. Join its ends to B1 and the shared landing.
+                    offset = min(point[2] for ring in geometry['coordinates'] for point in ring) - b1_z
+                    geometry = {**geometry, 'coordinates': [
+                        [[x, y, z - offset] for x, y, z in ring] for ring in geometry['coordinates']
+                    ]}
                 groups[(start, end, group)].append((order, geometry))
     for key, parts in groups.items():
         yield key, [geometry for _, geometry in sorted(parts, key=lambda part: part[0])]
@@ -167,6 +171,55 @@ def stair_line(parts, start_z, end_z):
     return path
 
 
+def entrance_four_landing(path, parts, ground_z):
+    start, end = path[-2:]
+    dx, dy = (end[i] - start[i] for i in range(2))
+    # Continue along the top landing between the parapets to reach the open end.
+    top = parts[-1]
+    if any(not math.isclose(point[2], ground_z, abs_tol=0.02)
+           for ring in top['coordinates'] for point in ring):
+        return path
+    landing = shape(top)
+    ray = LineString([end[:2], (end[0] + dx, end[1] + dy)])
+    crossing = landing.buffer(0.02).intersection(ray)
+    if crossing.geom_type == 'LineString' and not crossing.is_empty:
+        x, y = crossing.coords[-1]
+        return [*path, (x, y, ground_z)]
+    return path
+
+
+def entrance_one_path(shared, ground_z):
+    source = 'b1/b1_escalators.geojson'
+    if not data_path(source).is_file():
+        return None
+    features_by_id = {feature['properties']['connector_id']: feature
+                      for feature in features(source)}
+    if not all(f'B1_ESC_01_{part}' in features_by_id for part in ('A', 'B', 'C')):
+        return None
+    first, second, landing = (features_by_id[f'B1_ESC_01_{part}'] for part in ('A', 'B', 'C'))
+    low = shared[2]
+    middle = first['properties']['z_from']
+    if not (math.isclose(first['properties']['z_to'], low, abs_tol=0.05)
+            and math.isclose(second['properties']['z_to'], middle, abs_tol=0.05)
+            and math.isclose(second['properties']['z_from'], ground_z, abs_tol=0.05)):
+        return None
+
+    def ends(feature):
+        return [tuple(map(float, feature['properties'][key].split(','))) for key in ('start_xy_m', 'end_xy_m')]
+
+    a, b = ends(first)
+    c, d = ends(second)
+    # The two escalator flights are joined by the N5 landing footprint.
+    joining = next(walking_paths(shape(landing['geometry']).buffer(0.08), {'a': b, 'b': c}), None)
+    if joining is None:
+        return None
+    lower_landing = next((feature for feature in features('b1/b1_stairn.geojson')
+                          if feature['properties']['connector_id'] == 'B1_STAIR_02_8_1'), None)
+    if lower_landing is None or not shape(lower_landing['geometry']).buffer(0.08).covers(LineString([shared[:2], a])):
+        return None
+    return [shared, (*a, low), *((*xy, middle) for xy in joining[2]), (*d, ground_z)]
+
+
 def build_preview(scene):
     levels = {level['code']: level for level in scene['levels']}
     styles = json.loads(data_path('viewer/elevator-parts.json').read_text(encoding='utf-8'))
@@ -186,12 +239,14 @@ def build_preview(scene):
             starts.append({'id': id_, 'name': name, 'level_code': floor})
         return id_
 
-    def connect(a, b, path, floors, kind='WALK', *, gate=None):
+    def connect(a, b, path, floors, kind='WALK', *, gate=None, forward_only=False):
         length = sum(math.dist(x, y) for x, y in zip(path, path[1:]))
         edges.append([a, b, round(length, 4), floors, kind, gate,
                       [[round(v, 5) for v in p] for p in path]])
+        if forward_only:
+            edges[-1].append(True)
 
-    for (start, end, group), parts in stair_paths(obstacles):
+    for (start, end, group), parts in stair_paths(obstacles, levels.get('B1', {}).get('floor_z_m')):
         if start not in zones or end not in zones:
             continue
         floors_ = [ZONES[key][0] for key in (start, end)]
@@ -199,6 +254,8 @@ def build_preview(scene):
         path = stair_line(parts, za, zb)
         if path is None:
             continue
+        if start == 'B1' and group == '4':
+            path = entrance_four_landing(path, parts, zb)
         approaches = [snap(Point(p[:2]), zones[key], 2.5) for key, p in ((start, path[0]), (end, path[-1]))]
         if None in approaches or any(barriers[key].intersects(LineString((xy, p[:2])))
                                      for key, xy, p in zip((start, end), approaches, (path[0], path[-1]))
@@ -206,9 +263,19 @@ def build_preview(scene):
             continue
         label = f'Lối {group}' if start == 'B1' else f'Cầu thang {group.rsplit("_", 1)[-1]} ({"–".join(floors_)})'
         a, b = [terminal(key, group, xy, name=label) for key, xy in zip((start, end), approaches)]
-        connect(a, b, [(*approaches[0], za), *path, (*approaches[1], zb)], floors_, 'STAIRS')
-        if end == 'G':
-            terminal('G', f'exit-{group}', approaches[1], name=label, category='ENTRANCE')
+        path = [(*approaches[0], za), *path, (*approaches[1], zb)]
+        if start == 'B1' and group == '2':
+            shared = path[2]
+            escalator = entrance_one_path(shared, zb)
+            ground = snap(Point(escalator[-1][:2]), zones['G'], 2.5) if escalator else None
+            if ground is not None and not barriers['G'].intersects(LineString([ground, escalator[-1][:2]])):
+                junction = 'B1/entrance-1-landing'
+                ground_one = terminal('G', '1', ground, name='Lối 1 · Xuống ga qua lối 2')
+                terminal('G', 'exit-1', ground, name='Lối 1', category='ENTRANCE')
+                connect(a, junction, path[:3], ['B1'], 'STAIRS')
+                connect(junction, ground_one, [*escalator, (*ground, zb)], floors_, 'ESCALATOR', forward_only=True)
+                a, path = junction, path[2:]
+        connect(a, b, path, floors_, 'STAIRS')
 
     b1 = levels.get('B1', {})
     if 'B1' in zones:
@@ -247,46 +314,20 @@ def build_preview(scene):
         connect(*ids, [(*a, z), (*b, z)], ['B1'], 'GATE',
                 gate='entry' if kind == 'FARE_GATE_ENTRY' else 'exit')
 
-    for zone, paths in {
-        'B1': ('b1/b1_ticket_machines.geojson', 'b1/b1_facilities.geojson'),
-        'B2': ('b2/b2_poi_access.geojson',), 'B4': ('b4/b4_facilities.geojson',)
-    }.items():
+    # floor_id is authoritative because some source files contain copied features from another floor.
+    for zone, file in POI_ACCESS_FILES.items():
         if zone not in zones:
             continue
-        for file in paths:
-            for i, feature in enumerate(features(file)):
-                p = feature['properties']
-                geometry = shape(feature['geometry'])
-                if zone == 'B1':
-                    category = 'TICKET_MACHINE' if 'ticket_machines' in file else FACILITY_CATEGORIES.get(p.get('facility_type'), 'OTHER')
-                    name = p.get('name') or 'Tiện ích'
-                else:
-                    service = p.get('poi_type') or p.get('object_type')
-                    if service not in SERVICES:
-                        continue
-                    category, default = SERVICES[service]
-                    name = p.get('name') or default
-                xy = snap(geometry, zones[zone], 1.5)
-                if xy:
-                    terminal(zone, f'{file}/{i}', xy, name=name, category=category)
-
-    if 'B1' in zones:
-        public_zone = zones['B1']
-        components = [public_zone] if public_zone.geom_type == 'Polygon' else public_zone.geoms
-        entrances = [Point(coordinates['B1'][start['id']]) for start in starts if start['id'] in coordinates['B1']]
-        public_corridor = unary_union([p for p in components if any(p.buffer(1e-8).covers(xy) for xy in entrances)])
-        for space in scene['spaces']:
-            if space['level_id'] != b1['id'] or space['operational_status'] in ('CLOSED', 'PLANNED'):
+        for feature in features(file):
+            p = feature['properties']
+            if p.get('floor_id') != zone or not p.get('poi_id') or not p.get('poi_type'):
                 continue
-            if space['code'].startswith('B1_SUPPORT_INFORMATION_'):
-                category, name = 'INFORMATION', 'Quầy hỗ trợ thông tin'
-            elif space['code'].startswith('B1_UNPAID_003'):
-                category, name = 'TOILET', 'Nhà vệ sinh'
-            else:
+            if p.get('poi_type') == 'assistance_room' and p.get('poi_id') != 'B1_FAC_ASSIST':
                 continue
-            xy = snap(shape(space['geometry']), public_corridor, 1.5)
+            xy = snap(shape(feature['geometry']), zones[zone], 1.5)
             if xy:
-                terminal('B1', space['code'], xy, name=name, category=category)
+                terminal(zone, p['poi_id'], xy, name=p.get('name') or p['poi_type'],
+                         category=p['poi_type'].upper())
 
     for zone, area in zones.items():
         if area.is_empty:
@@ -296,15 +337,25 @@ def build_preview(scene):
         if not any(start['id'].startswith(f'{zone}/') for start in starts):
             point = area.representative_point()
             terminal(zone, 'walkway', (point.x, point.y), name='Hành lang')
-        for a, b, xy in walking_paths(area, coordinates[zone]):
-            connect(a, b, [(*point, z) for point in xy], [floor])
+        terminals = coordinates[zone]
+        if zone == 'G':
+            # The rendered ground slab does not represent continuous pedestrian access between entrances.
+            by_entrance = defaultdict(dict)
+            for id_, xy in terminals.items():
+                entrance = id_.split('/', 1)[1].removeprefix('exit-')
+                by_entrance['1–2' if entrance in ('1', '2') else entrance][id_] = xy
+        else:
+            by_entrance = {zone: terminals}
+        for group in by_entrance.values():
+            for a, b, xy in walking_paths(area, group):
+                connect(a, b, [(*point, z) for point in xy], [floor])
 
     reachable = nx.DiGraph()
     reachable.add_nodes_from(start['id'] for start in starts)
-    for a, b, _, _, _, gate, _ in edges:
+    for a, b, _, _, _, gate, _, *direction in edges:
         if gate != 'exit':
             reachable.add_edge(a, b)
-        if gate != 'entry':
+        if gate != 'entry' and not direction:
             reachable.add_edge(b, a)
     from_starts = nx.multi_source_dijkstra_path_length(reachable, [start['id'] for start in starts]) if starts else {}
     destinations = [destination for destination in destinations if destination['id'] in from_starts]

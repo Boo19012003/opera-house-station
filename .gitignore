@@ -7,3 +7,5 @@ node_modules/
 dist/
 *.pyc
 *.log
+/.local-archive/
+/data/b1_digitized/

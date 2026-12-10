@@ -2,7 +2,7 @@
   "type": "FeatureCollection",
   "name": "b1_elevator_walls_rebuilt",
   "coordinate_system": "OperaHouse_Local; Cartesian metres; assign local CRS manually, do not reproject from WGS84",
-  "notes": "New visual geometry only. Keep b1_elevators.geojson for routing. B1-to-Ground shaft is a separate visibility group. Ground-level structures and B2/B4 geometry not included. Door leaves are visual, not routing blockers. All Z values are local metres.",
+  "notes": "Visual lift landings at B1 and hollow shaft spans for B1-G and EV1. The EV1 spans use the B2 reference footprint and model elevations. All Z values are local metres.",
   "features": [
     {
       "type": "Feature",
@@ -1163,6 +1163,160 @@
             [
               96.64398913247712,
               -5.782283100071387
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "part_id": "EV1_SHAFT_B2_B1",
+        "object_id": "EV1_SHAFT_B2_B1",
+        "group_id": "B1_ELEV_B1_B4",
+        "parent_connector_id": "B1_ELEV_B1_B4",
+        "floor_id": "SHAFT_B2_B1",
+        "object_type": "elevator_shaft_wall",
+        "render_mode": "extrude",
+        "z_bottom": -12.8,
+        "z_top": -8.7,
+        "height_m": 4.1,
+        "color": "#80BCC9",
+        "opacity": 0.25,
+        "walkable": 0,
+        "obstacle": 0,
+        "blocks_walkable": false,
+        "network_enabled": false,
+        "render_auto_enclosure": false,
+        "source": "B2_EV1_SHAFT_REF and model elevations at B1, B2 and B4",
+        "confidence": "approximate",
+        "placement_status": "derived_from_input",
+        "notes": "Open visual shaft above the lower landing enclosure up to the upper floor.",
+        "thickness_m": 0.2,
+        "wall_thickness_m": 0.2
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              93.32454136642447,
+              -2.809976161445145
+            ],
+            [
+              93.32825449846577,
+              -5.778006373130392
+            ],
+            [
+              96.64500969436381,
+              -5.777078090120069
+            ],
+            [
+              96.65057939242575,
+              -2.808429023094599
+            ],
+            [
+              93.32454136642447,
+              -2.809976161445145
+            ]
+          ],
+          [
+            [
+              96.45020418020192,
+              -3.008521702993043
+            ],
+            [
+              96.44538493605808,
+              -5.577134417490148
+            ],
+            [
+              93.52800428232136,
+              -5.577950554272306
+            ],
+            [
+              93.52479155309844,
+              -3.0098829730347054
+            ],
+            [
+              96.45020418020192,
+              -3.008521702993043
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "part_id": "EV1_SHAFT_B4_B2",
+        "object_id": "EV1_SHAFT_B4_B2",
+        "group_id": "B1_ELEV_B1_B4",
+        "parent_connector_id": "B1_ELEV_B1_B4",
+        "floor_id": "SHAFT_B4_B2",
+        "object_type": "elevator_shaft_wall",
+        "render_mode": "extrude",
+        "z_bottom": -25.0,
+        "z_top": -15.6,
+        "height_m": 9.4,
+        "color": "#80BCC9",
+        "opacity": 0.25,
+        "walkable": 0,
+        "obstacle": 0,
+        "blocks_walkable": false,
+        "network_enabled": false,
+        "render_auto_enclosure": false,
+        "source": "B2_EV1_SHAFT_REF and model elevations at B1, B2 and B4",
+        "confidence": "approximate",
+        "placement_status": "pending_b4_verification",
+        "notes": "Open visual shaft above the lower landing enclosure up to the upper floor.",
+        "thickness_m": 0.2,
+        "wall_thickness_m": 0.2
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              93.32454136642447,
+              -2.809976161445145
+            ],
+            [
+              93.32825449846577,
+              -5.778006373130392
+            ],
+            [
+              96.64500969436381,
+              -5.777078090120069
+            ],
+            [
+              96.65057939242575,
+              -2.808429023094599
+            ],
+            [
+              93.32454136642447,
+              -2.809976161445145
+            ]
+          ],
+          [
+            [
+              96.45020418020192,
+              -3.008521702993043
+            ],
+            [
+              96.44538493605808,
+              -5.577134417490148
+            ],
+            [
+              93.52800428232136,
+              -5.577950554272306
+            ],
+            [
+              93.52479155309844,
+              -3.0098829730347054
+            ],
+            [
+              96.45020418020192,
+              -3.008521702993043
             ]
           ]
         ]

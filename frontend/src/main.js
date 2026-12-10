@@ -1,5 +1,8 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { Line2 } from 'three/addons/lines/Line2.js';
+import { LineGeometry } from 'three/addons/lines/LineGeometry.js';
+import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
 import './style.css';
 import escalatorIds from '@station-data/escalator-ids.json';
 import b1Routes from '@station-data/b1-ticket-routes.json';
@@ -98,6 +101,12 @@ const elevatorShafts = new THREE.Group();
 const b1B2Connectors = new THREE.Group();
 const b2B4Connectors = new THREE.Group();
 const routeLines = new THREE.Group();
+const routeStrokeMaterials = [
+  { color: 0xa454ff, linewidth: 22, opacity: 0.16 },
+  { color: 0x8b39f5, linewidth: 14, opacity: 0.30 },
+  { color: 0x42107b, linewidth: 8, opacity: 1 },
+  { color: 0xc078ff, linewidth: 5, opacity: 1 },
+].map(stroke => new LineMaterial({ ...stroke, transparent: true, depthTest: false, depthWrite: false }));
 const levelGroups = new Map();
 let nodeLevels = new Map();
 let stationLoad = 0;
@@ -108,6 +117,9 @@ const DESTINATION_LABELS = {
   RECYCLING: 'Thu đổi chai, lon', TOILET: 'Nhà vệ sinh', ENTRANCE: 'Lối vào / ra',
   FARE_GATE: 'Cổng soát vé', ELEVATOR: 'Thang máy', PLATFORM: 'Sân ga', OTHER: 'Tiện ích khác',
   WAITING_BENCH: 'Ghế chờ', CHARGING: 'Sạc pin', TRASH_BIN: 'Thùng rác', STATION_MAP: 'Sơ đồ nhà ga',
+  WATER_VENDING: 'Máy bán nước', PHONE_CHARGING: 'Sạc điện thoại', DIGITAL_INFORMATION: 'Màn hình thông tin',
+  INFORMATION_CHARGING: 'Thông tin và sạc pin', RESTROOM: 'Nhà vệ sinh', ASSISTANCE_ROOM: 'Phòng hỗ trợ hành khách',
+  ENTRANCE_ACCESS: 'Lối vào', ELEVATOR_ACCESS: 'Thang máy', STAIR_ACCESS: 'Cầu thang', ESCALATORS_ACCESS: 'Thang cuốn',
 };
 const MOVEMENT_LABELS = {
   WALK: 'Đi bộ', ELEVATOR: 'Đi thang máy', STAIRS: 'Đi thang bộ', ESCALATOR: 'Đi thang cuốn',
@@ -236,11 +248,6 @@ function meshFromSurface(geometry, color) {
   surface.computeVertexNormals();
   return new THREE.Mesh(surface, new THREE.MeshStandardMaterial({ color, side: THREE.DoubleSide, roughness: 0.9 }));
 }
-function lineFromXYZ(points, color = 0xeb7c23) {
-  const vec = points.map(([x, y, z]) => new THREE.Vector3(x, z + 0.12, -y));
-  const geo = new THREE.BufferGeometry().setFromPoints(vec);
-  return new THREE.Line(geo, new THREE.LineBasicMaterial({ color, linewidth: 2, depthTest: false }));
-}
 function resetWorld() {
   clearRoute();
   const resources = new Set();
@@ -264,10 +271,8 @@ function resetWorld() {
   ui('facility-legend').replaceChildren();
 }
 function clearRoute() {
-  for (const line of routeLines.children) {
-    line.geometry.dispose();
-    line.material.dispose();
-  }
+  const geometries = new Set(routeLines.children.map(line => line.geometry));
+  for (const geometry of geometries) geometry.dispose();
   routeLines.clear();
 }
 function resetRoute() {
@@ -308,6 +313,13 @@ async function requestJSON(url, options) {
 function fillSelect(el, data, labelOf) {
   el.replaceChildren();
   for (const item of data) { const opt = document.createElement('option'); opt.value = item.id; opt.textContent = labelOf(item); el.appendChild(opt); }
+}
+function orderStartsByLevel(starts) {
+  const levelOrder = new Map(['G', 'B1', 'B2', 'B4'].map((level, index) => [level, index]));
+  return [...starts].sort((a, b) =>
+    (levelOrder.get(a.level_code) ?? levelOrder.size) - (levelOrder.get(b.level_code) ?? levelOrder.size)
+    || (a.name ?? a.code ?? '').localeCompare(b.name ?? b.code ?? '', 'vi')
+    || a.id.localeCompare(b.id, 'vi'));
 }
 function fillDestinationCategories(destinations) {
   const categories = new Map();
@@ -351,14 +363,7 @@ function updateStationDestinations() {
   if (!stationRoutePreview) return;
   stationPaths = findPreviewRoutes(stationRoutePreview, ui('start').value, ui('profile').value, ui('ticket').checked);
   const reachable = stationRoutePreview.destinations.filter(p => stationPaths.distances.has(p.id));
-  const levelSelect = ui('destination-level');
-  const previous = levelSelect.value;
-  const floors = [...new Set(reachable.map(p => p.level_code))].sort();
-  fillSelect(levelSelect, [{ id: '', name: 'Tầng có điểm đến gần nhất' },
-    ...floors.map(code => ({ id: code, name: code === 'G' ? 'G · Mặt đất' : code }))], floor => floor.name);
-  if (floors.includes(previous)) levelSelect.value = previous;
-  levelSelect.disabled = !floors.length;
-  stationDestinations = reachable.filter(p => !levelSelect.value || p.level_code === levelSelect.value);
+  stationDestinations = reachable;
   fillDestinationCategories(stationDestinations);
 }
 
@@ -369,8 +374,6 @@ async function loadStation() {
   stationRoutePreview = null;
   stationDestinations = [];
   stationPaths = null;
-  ui('destination-level').hidden = true;
-  ui('destination-level-label').hidden = true;
   resetWorld(); ui('result').textContent = 'Đang đọc dữ liệu nhà ga...';
   ui('start').replaceChildren();
   fillDestinationCategories([]);
@@ -473,16 +476,14 @@ async function loadStation() {
     ui('ticket').disabled = showPreview;
     if (showStationPreview) {
       stationRoutePreview = stationRoutes;
-      ui('destination-level').hidden = false;
-      ui('destination-level-label').hidden = false;
-      fillSelect(ui('start'), stationRoutePreview.starts, start => `${start.level_code} · ${start.name}`);
+      fillSelect(ui('start'), orderStartsByLevel(stationRoutePreview.starts), start => `${start.level_code} · ${start.name}`);
       updateStationDestinations();
     } else if (showPreview) {
       b1RoutePreview = { ...b1Routes, z: data.levels.find(level => level.code === 'B1').floor_z_m };
-      fillSelect(ui('start'), b1RoutePreview.starts, start => start.name);
+      fillSelect(ui('start'), orderStartsByLevel(b1RoutePreview.starts), start => start.name);
       updatePreviewDestinations();
     } else {
-      fillSelect(ui('start'), nodes, n => `${n.code} — ${n.level_code}`);
+      fillSelect(ui('start'), orderStartsByLevel(nodes), n => `${n.code} — ${n.level_code}`);
       fillDestinationCategories(pois);
     }
     updateLevels();
@@ -504,7 +505,7 @@ async function loadStation() {
       : showPreview
       ? 'Chọn chân thang và loại điểm đến để xem tuyến đi bộ sơ bộ trên B1.'
       : pois.length
-      ? `Có ${nodes.length} nút và ${pois.length} POI. ${code === 'DEMO_NAV' ? 'Dữ liệu giả lập.' : 'Đang nhập dữ liệu thật.'}${geometryNote}`
+      ? `Có ${nodes.length} nút và ${pois.length} POI. Đang nhập dữ liệu nhà ga.${geometryNote}`
       : `Đã tải ${data.spaces.length} vùng đi bộ, ${nodes.length} nút. Chưa có POI; chưa thể dẫn đường.${geometryNote}`;
   } catch (err) {
     if (load === stationLoad) ui('result').textContent = `Lỗi: ${err.message}`;
@@ -513,9 +514,16 @@ async function loadStation() {
 function showRoute(segments) {
   clearRoute();
   for (const segment of segments) {
-    const line = lineFromXYZ(segment.coordinates);
-    line.userData.levels = segment.levels;
-    routeLines.add(line);
+    const points = segment.coordinates.filter((point, i, path) =>
+      i === 0 || point.some((coordinate, axis) => coordinate !== path[i - 1][axis]));
+    if (points.length < 2) continue;
+    const geometry = new LineGeometry().setPositions(points.flatMap(([x, y, z]) => [x, z + 0.12, -y]));
+    routeStrokeMaterials.forEach((material, index) => {
+      const line = new Line2(geometry, material);
+      line.renderOrder = 10 + index;
+      line.userData.levels = segment.levels;
+      routeLines.add(line);
+    });
   }
   updateLevels();
 }
@@ -590,7 +598,7 @@ ui('start').addEventListener('change', () => {
   routeSelectionChanged();
 });
 ui('poi').addEventListener('change', routeSelectionChanged);
-for (const id of ['destination-level', 'profile', 'ticket']) {
+for (const id of ['profile', 'ticket']) {
   ui(id).addEventListener('change', () => {
     updateStationDestinations();
     routeSelectionChanged();

@@ -104,6 +104,16 @@
       "color": "#E0E2E3",
       "opacity": 1.0,
       "blocks_walkable": false
+    },
+    "b52a951d-f471-5f00-b898-bd4fcec7ba64": {
+      "color": "#80BCC9",
+      "opacity": 0.25,
+      "blocks_walkable": false
+    },
+    "0519398f-145b-59cd-a922-b7393076479a": {
+      "color": "#80BCC9",
+      "opacity": 0.25,
+      "blocks_walkable": false
     }
   },
   "ground_elevator_walls.geojson": {

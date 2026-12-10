@@ -1322,6 +1322,8 @@ ELEVATOR_LANDINGS = {
     'B1': ('B1', B1_MODEL_Z_M, 'B1', B1_MODEL_Z_M),
     'B4': ('B4', B4_MODEL_Z_M, 'B4', B4_MODEL_Z_M),
     'SHAFT_B1_GF': ('B1', B1_MODEL_Z_M, 'G', GROUND_MODEL_Z_M),
+    'SHAFT_B2_B1': ('B2', B2_MODEL_Z_M, 'B1', B1_MODEL_Z_M),
+    'SHAFT_B4_B2': ('B4', B4_MODEL_Z_M, 'B2', B2_MODEL_Z_M),
     'GROUND': ('G', GROUND_MODEL_Z_M, 'G', GROUND_MODEL_Z_M),
     'G': ('G', GROUND_MODEL_Z_M, 'G', GROUND_MODEL_Z_M),
 }
@@ -1384,7 +1386,9 @@ def build_elevator_rows(features, modeled_landings):
 
 def build_b1_elevator_layer(features, modeled_landings):
     if any('part_id' in f['properties'] or 'parent_connector_id' in f['properties'] for f in features):
-        rows, styles = build_modeled_elevator_layer(features, ELEVATOR_FILE, {'B1', 'SHAFT_B1_GF'})
+        rows, styles = build_modeled_elevator_layer(
+            features, ELEVATOR_FILE, {'B1', 'SHAFT_B1_GF', 'SHAFT_B2_B1', 'SHAFT_B4_B2'},
+        )
         return rows, styles, True
     rows = build_elevator_rows(features, modeled_landings)
     if features and not rows:
@@ -1454,10 +1458,10 @@ if 'b2_elevators.geojson' in b2_obstacle_layers:
 b1_elevator_layer = load_layer(ELEVATOR_FILE, lambda features: build_b1_elevator_layer(features, modeled_landings))
 elevator_rows, b1_elevator_styles, modeled_elevators = b1_elevator_layer or (None, {}, False)
 if elevator_rows is not None:
-    # The modeled B1 layer covers B1 landings and the shaft up to ground.
+    # The B1 source owns its landings and the shafts for both lifts.
     level_filter = ''
     if modeled_elevators:
-        level_filter = " AND l.code='B1'"
+        level_filter = " AND l.code IN ('B1', 'B2', 'B4')"
     else:
         for level in sorted(modeled_landings.intersection(modeled_elevator_layers)):
             level_filter += f" AND (l.code<>{sql_text(level)} OR old.obstacle_type='ELEVATOR_SHAFT')"

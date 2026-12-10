@@ -1,18 +1,287 @@
 {
-"type": "FeatureCollection",
-"name": "b2_poi_access",
-"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
-"features": [
-{"type":"Feature","properties":{"fid":1,"poi_id":"B2_BENCH_01_ACCESS","connector_id":null,"facility_id":"B2_BENCH_01","floor_id":"B2","name":"Ghế chờ","poi_type":"waiting_bench","z":-15.6,"inside_provisional_walkable":1,"routing_ready":0,"placement_status":"approximate","notes":null},"geometry":{"type":"Point","coordinates":[50.9,-11.83]}},
-{"type":"Feature","properties":{"fid":2,"poi_id":"B2_INFO_01_ACCESS","connector_id":null,"facility_id":"B2_INFO_01","floor_id":"B2","name":"Màn hình thông tin","poi_type":"digital_information","z":-15.6,"inside_provisional_walkable":1,"routing_ready":0,"placement_status":"approximate","notes":null},"geometry":{"type":"Point","coordinates":[52.45,-11.58]}},
-{"type":"Feature","properties":{"fid":3,"poi_id":"B2_CHARGE_01_ACCESS","connector_id":null,"facility_id":"B2_CHARGE_01","floor_id":"B2","name":"Thông tin và sạc pin","poi_type":"information_charging","z":-15.6,"inside_provisional_walkable":1,"routing_ready":0,"placement_status":"approximate","notes":null},"geometry":{"type":"Point","coordinates":[53.4,-11.63]}},
-{"type":"Feature","properties":{"fid":4,"poi_id":"B2_BIN_01_ACCESS","connector_id":null,"facility_id":"B2_BIN_01","floor_id":"B2","name":"Thùng rác","poi_type":"trash_bin","z":-15.6,"inside_provisional_walkable":1,"routing_ready":0,"placement_status":"approximate","notes":null},"geometry":{"type":"Point","coordinates":[55.225,-11.58]}},
-{"type":"Feature","properties":{"fid":5,"poi_id":"B2_BENCH_02_ACCESS","connector_id":null,"facility_id":"B2_BENCH_02","floor_id":"B2","name":"Ghế chờ","poi_type":"waiting_bench","z":-15.6,"inside_provisional_walkable":1,"routing_ready":0,"placement_status":"approximate","notes":null},"geometry":{"type":"Point","coordinates":[105.8,-11.83]}},
-{"type":"Feature","properties":{"fid":6,"poi_id":"B2_INFO_02_ACCESS","connector_id":null,"facility_id":"B2_INFO_02","floor_id":"B2","name":"Màn hình thông tin","poi_type":"digital_information","z":-15.6,"inside_provisional_walkable":1,"routing_ready":0,"placement_status":"approximate","notes":null},"geometry":{"type":"Point","coordinates":[108.45,-11.58]}},
-{"type":"Feature","properties":{"fid":7,"poi_id":"B2_CHARGE_02_ACCESS","connector_id":null,"facility_id":"B2_CHARGE_02","floor_id":"B2","name":"Thông tin và sạc pin","poi_type":"information_charging","z":-15.6,"inside_provisional_walkable":1,"routing_ready":0,"placement_status":"approximate","notes":null},"geometry":{"type":"Point","coordinates":[109.35,-11.63]}},
-{"type":"Feature","properties":{"fid":8,"poi_id":"B2_BIN_02_ACCESS","connector_id":null,"facility_id":"B2_BIN_02","floor_id":"B2","name":"Thùng rác","poi_type":"trash_bin","z":-15.6,"inside_provisional_walkable":1,"routing_ready":0,"placement_status":"approximate","notes":null},"geometry":{"type":"Point","coordinates":[110.525,-11.58]}},
-{"type":"Feature","properties":{"fid":9,"poi_id":"B2_MAP_01_ACCESS","connector_id":null,"facility_id":"B2_MAP_01","floor_id":"B2","name":"Sơ đồ nhà ga và liên lạc nội bộ","poi_type":"station_map","z":-15.6,"inside_provisional_walkable":1,"routing_ready":0,"placement_status":"approximate","notes":"Access offset increased to avoid bench footprint"},"geometry":{"type":"Point","coordinates":[50.9,-11.9]}},
-{"type":"Feature","properties":{"fid":10,"poi_id":"B2_MAP_02_ACCESS","connector_id":null,"facility_id":"B2_MAP_02","floor_id":"B2","name":"Sơ đồ nhà ga và liên lạc nội bộ","poi_type":"station_map","z":-15.6,"inside_provisional_walkable":1,"routing_ready":0,"placement_status":"approximate","notes":"Access offset increased to avoid bench footprint"},"geometry":{"type":"Point","coordinates":[105.3,-11.9]}},
-{"type":"Feature","properties":{"fid":11,"poi_id":"B2_EV1_ACCESS","connector_id":"EV1","facility_id":null,"floor_id":"B2","name":"Thang máy EV1","poi_type":"elevator","z":-15.6,"inside_provisional_walkable":1,"routing_ready":0,"placement_status":"approximate","notes":null},"geometry":{"type":"Point","coordinates":[94.987153836780351,-6.318006373130392]}}
-]
+    "type": "FeatureCollection",
+    "name": "b2_poi_access",
+    "crs": {
+        "type": "name",
+        "properties": {
+            "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+        }
+    },
+    "features": [
+        {
+            "type": "Feature",
+            "properties": {
+                "fid": 1,
+                "poi_id": "B2_BENCH_01_ACCESS",
+                "connector_id": null,
+                "facility_id": "B2_BENCH_01",
+                "floor_id": "B2",
+                "name": "Ghế chờ",
+                "poi_type": "waiting_bench",
+                "z": -15.6,
+                "inside_provisional_walkable": 1,
+                "routing_ready": 0,
+                "placement_status": "approximate",
+                "notes": null,
+                "access_direction": null
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    50.9,
+                    -11.83
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "fid": 2,
+                "poi_id": "B2_INFO_01_ACCESS",
+                "connector_id": null,
+                "facility_id": "B2_INFO_01",
+                "floor_id": "B2",
+                "name": "Màn hình thông tin",
+                "poi_type": "digital_information",
+                "z": -15.6,
+                "inside_provisional_walkable": 1,
+                "routing_ready": 0,
+                "placement_status": "approximate",
+                "notes": null,
+                "access_direction": null
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    52.45,
+                    -11.58
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "fid": 3,
+                "poi_id": "B2_CHARGE_01_ACCESS",
+                "connector_id": null,
+                "facility_id": "B2_CHARGE_01",
+                "floor_id": "B2",
+                "name": "Thông tin và sạc pin",
+                "poi_type": "information_charging",
+                "z": -15.6,
+                "inside_provisional_walkable": 1,
+                "routing_ready": 0,
+                "placement_status": "approximate",
+                "notes": null,
+                "access_direction": null
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    53.4,
+                    -11.63
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "fid": 4,
+                "poi_id": "B2_BIN_01_ACCESS",
+                "connector_id": null,
+                "facility_id": "B2_BIN_01",
+                "floor_id": "B2",
+                "name": "Thùng rác",
+                "poi_type": "trash_bin",
+                "z": -15.6,
+                "inside_provisional_walkable": 1,
+                "routing_ready": 0,
+                "placement_status": "approximate",
+                "notes": null,
+                "access_direction": null
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    55.225,
+                    -11.58
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "fid": 5,
+                "poi_id": "B2_BENCH_02_ACCESS",
+                "connector_id": null,
+                "facility_id": "B2_BENCH_02",
+                "floor_id": "B2",
+                "name": "Ghế chờ",
+                "poi_type": "waiting_bench",
+                "z": -15.6,
+                "inside_provisional_walkable": 1,
+                "routing_ready": 0,
+                "placement_status": "approximate",
+                "notes": null,
+                "access_direction": null
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.8,
+                    -11.83
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "fid": 6,
+                "poi_id": "B2_INFO_02_ACCESS",
+                "connector_id": null,
+                "facility_id": "B2_INFO_02",
+                "floor_id": "B2",
+                "name": "Màn hình thông tin",
+                "poi_type": "digital_information",
+                "z": -15.6,
+                "inside_provisional_walkable": 1,
+                "routing_ready": 0,
+                "placement_status": "approximate",
+                "notes": null,
+                "access_direction": null
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    108.45,
+                    -11.58
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "fid": 7,
+                "poi_id": "B2_CHARGE_02_ACCESS",
+                "connector_id": null,
+                "facility_id": "B2_CHARGE_02",
+                "floor_id": "B2",
+                "name": "Thông tin và sạc pin",
+                "poi_type": "information_charging",
+                "z": -15.6,
+                "inside_provisional_walkable": 1,
+                "routing_ready": 0,
+                "placement_status": "approximate",
+                "notes": null,
+                "access_direction": null
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    109.35,
+                    -11.63
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "fid": 8,
+                "poi_id": "B2_BIN_02_ACCESS",
+                "connector_id": null,
+                "facility_id": "B2_BIN_02",
+                "floor_id": "B2",
+                "name": "Thùng rác",
+                "poi_type": "trash_bin",
+                "z": -15.6,
+                "inside_provisional_walkable": 1,
+                "routing_ready": 0,
+                "placement_status": "approximate",
+                "notes": null,
+                "access_direction": null
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    110.525,
+                    -11.58
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "fid": 9,
+                "poi_id": "B2_MAP_01_ACCESS",
+                "connector_id": null,
+                "facility_id": "B2_MAP_01",
+                "floor_id": "B2",
+                "name": "Sơ đồ nhà ga và liên lạc nội bộ",
+                "poi_type": "station_map",
+                "z": -15.6,
+                "inside_provisional_walkable": 1,
+                "routing_ready": 0,
+                "placement_status": "approximate",
+                "notes": "Access offset increased to avoid bench footprint",
+                "access_direction": null
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    50.9,
+                    -11.9
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "fid": 10,
+                "poi_id": "B2_MAP_02_ACCESS",
+                "connector_id": null,
+                "facility_id": "B2_MAP_02",
+                "floor_id": "B2",
+                "name": "Sơ đồ nhà ga và liên lạc nội bộ",
+                "poi_type": "station_map",
+                "z": -15.6,
+                "inside_provisional_walkable": 1,
+                "routing_ready": 0,
+                "placement_status": "approximate",
+                "notes": "Access offset increased to avoid bench footprint",
+                "access_direction": null
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    105.3,
+                    -11.9
+                ]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "fid": 11,
+                "poi_id": "B2_EV1_ACCESS",
+                "connector_id": "EV1",
+                "facility_id": null,
+                "floor_id": "B2",
+                "name": "Thang máy EV1",
+                "poi_type": "elevator",
+                "z": -15.6,
+                "inside_provisional_walkable": 1,
+                "routing_ready": 0,
+                "placement_status": "approximate",
+                "notes": null,
+                "access_direction": null
+            },
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    94.987153836780351,
+                    -6.318006373130392
+                ]
+            }
+        }
+    ]
 }

@@ -10,7 +10,7 @@
 
 - `OPEN` là dữ liệu có thể xét cho routing; `UNKNOWN`, `PLANNED`, `CLOSED` đều loại.
 - Mỗi node hợp lệ khi XY nằm trong polygon space với dung sai 0.05m; mỗi edge có đầu/cuối PointZ với dung sai 0.05m. Hai tầng không nối trực tiếp bằng edge WALK.
-- Trạng thái level `VERIFIED` hoặc `SIMULATED` mới được dùng trong API; `SIMULATED` chỉ dùng cho ga demo riêng (`DEMO_NAV`).
+- Trạng thái level `VERIFIED` hoặc `SIMULATED` mới được dùng trong API.
 - `VALID_TICKET` là một điều kiện mô phỏng ở API, không xác nhận vé. `STAFF` không bao giờ được API công cộng cho phép.
 - Trigger không thể tự xác minh hướng hoạt động thang cuốn, trạng thái thực tế, hoặc đảm bảo tất cả edge đi trong vùng đi bộ suốt chiều dài; cần quality checks và kiểm tra thực địa.
 - Cấp `graph_revision` đang là metadata dự phòng, **chưa** tăng tự động khi sửa graph; API không cache. Khi triển khai cache phải làm trigger revision hoặc transaction update.

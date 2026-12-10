@@ -1,8 +1,0 @@
-{
-"type": "FeatureCollection",
-"name": "b2_platform_doors",
-"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
-"features": [
-{"type":"Feature","properties":{"fid":1,"part_id":"B2_PSD_BOUNDARY_01","object_id":"B2_PSD_BOUNDARY_01","floor_id":"B2","object_type":"platform_screen_door_boundary","render_mode":"extrude","z_bottom":-15.6,"z_top":-13.1,"height_m":2.5,"color":"#8BABBB","opacity":0.38,"walkable":0,"obstacle":1,"source":"b2_walkable south edge; photos show PSD; actual door locations unknown","confidence":"approximate","placement_status":"approximate","width_m":0.1,"length_m":142.5,"notes":"Continuous proxy, no invented individual boarding doors; do not route across to tracks"},"geometry":{"type":"Polygon","coordinates":[[[167.2,-17.875],[167.2,-17.775],[24.7,-17.775],[24.7,-17.875],[167.2,-17.875]]]}}
-]
-}

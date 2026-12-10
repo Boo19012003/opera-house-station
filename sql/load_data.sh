@@ -3,7 +3,6 @@
 metro_load_data() {
     case "${1:-reference}" in
         reference) filename=02_seed_reference.sql ;;
-        demo) filename=03_seed_demo.sql ;;
         screenshot) filename=05_register_b1_screenshot.sql ;;
         station) filename=07_import_b1_spaces.sql ;;
         *) printf 'Unknown data import: %s\n' "$1" >&2; return 1 ;;

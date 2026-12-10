@@ -9,7 +9,7 @@
 | `B1_UNPAID_001` | Trước cổng vé (`PUBLIC`) | 2.760,84 m² | 11 |
 | `B1_PAID_001` | Sau cổng vé (`PAID`) | 1.186,13 m² | 0 |
 
-`python tools/export_b1_sql.py` tạo `data/sql/07_import_b1_spaces.sql` từ các lớp GeoJSON trong `data`. Mỗi `MultiPolygon` trong file này có một polygon, được lưu vào cột `Polygon` cùng toàn bộ vòng khuyết. Script giữ mã bản ghi của lần nhập trước để cập nhật tại chỗ. [Lệnh nạp và kiểm tra](../README.md#nạp-mặt-bằng-đi-bộ-b1-từ-qgis)
+Mở [dự án QGIS](../gis/OperaHouse.qgz) để chỉnh trực tiếp các lớp trong `data/`. `python tools/export_b1_sql.py` tạo `data/sql/07_import_b1_spaces.sql` từ các lớp này. Mỗi `MultiPolygon` trong lớp mặt bằng đi bộ B1 có một polygon, được lưu vào cột `Polygon` cùng toàn bộ vòng khuyết. Script giữ mã bản ghi của lần nhập trước để cập nhật tại chỗ. [Lệnh cập nhật dữ liệu](../README.md#cập-nhật-dữ-liệu)
 
 [`b1_pillar.geojson`](../data/b1/b1_pillar.geojson) cung cấp 32 polygon cột. Các đối tượng thiếu `floor_id` lấy tầng B1 từ lớp nguồn. Chiều cao cột trong mô hình là 3 m trong khi chờ số đo thực tế.
 

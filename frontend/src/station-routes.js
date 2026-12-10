@@ -23,13 +23,13 @@ export function findPreviewRoutes(preview, start, profile, hasTicket) {
     if (!adjacency.has(from)) adjacency.set(from, []);
     adjacency.get(from).push({ to, distance, segment });
   }
-  for (const [a, b, distance, levels, kind, gate, coordinates] of preview.edges) {
+  for (const [a, b, distance, levels, kind, gate, coordinates, forwardOnly = false] of preview.edges) {
     if (kind === 'STAIRS' && profile !== 'DEFAULT' && profile !== 'STAIRS_ONLY') continue;
     if (kind === 'ESCALATOR' && profile !== 'DEFAULT') continue;
     if (gate !== 'exit' && (gate !== 'entry' || hasTicket)) {
       add(a, b, distance, { levels, coordinates, kind });
     }
-    if (gate !== 'entry') add(b, a, distance, { levels: [...levels].reverse(),
+    if (gate !== 'entry' && !forwardOnly) add(b, a, distance, { levels: [...levels].reverse(),
       coordinates: [...coordinates].reverse(), kind });
   }
   const distances = new Map([[start, 0]]);
