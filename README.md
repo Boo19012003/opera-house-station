@@ -1,6 +1,6 @@
 # Ga Nhà hát Thành phố — GIS 3D và dẫn đường trong ga
 
-Dự án dựng mô hình 3D các tầng G, B1, B2 và B4 bằng Three.js. API FastAPI định tuyến trên mạng lưới 3D bằng NetworkX, với dữ liệu lưu trong PostgreSQL/PostGIS.
+Dự án dựng mô hình 3D các tầng G, B1, B2 và B4 bằng Three.js. Trình duyệt tìm đường bằng A* trên mạng GeoJSON. API FastAPI cung cấp dữ liệu mô hình 3D từ PostgreSQL/PostGIS.
 
 
 ## Chạy bằng Docker Compose
